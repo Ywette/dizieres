@@ -1,2 +1,0 @@
-# dizieres
-dizieres-landingpage
