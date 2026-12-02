@@ -6,13 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f4ea">
   <meta name="description"
-    content="Sociālās aprūpes centrs „Dižieres” nodrošina ilgstošas sociālās aprūpes un sociālās rehabilitācijas pakalpojumus senioriem un pilngadīgām personām, kurām vecuma, veselības stāvokļa vai funkcionālo traucējumu dēļ nepieciešams atbalsts ikdienā.">
-  <meta property="og:title" content="Sociālās aprūpes centrs „Dižieres”">
+    content="Sociālās aprūpes centrs „Dižieres” nodrošina ilgstošas sociālās aprūpes un sociālās rehabilitācijas pakalpojumus senioriem un pilngadīgām personām, kurām vecuma, veselības stāvokļa vai funkcionālo traucējumu dēļ nepieciešams atbalsts ikdienā." data-i18n-content="intro">
+  <meta property="og:title" content="Sociālās aprūpes centrs „Dižieres”" data-i18n-content="siteName">
   <meta property="og:description"
-    content="Vieta, kur rūpes kļūst par mājām.">
-  <meta property="og:locale" content="lv_LV">
+    content="Vieta, kur rūpes kļūst par mājām." data-i18n-content="tagline">
+  <meta property="og:locale" content="lv_LV" data-i18n-content="locale">
   <meta property="og:type" content="website">
-  <title>Sociālās aprūpes centrs „Dižieres”</title>
+  <title data-i18n="siteName">SAC „Dižieres”</title>
   <link rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f6f3ea'/%3E%3Ccircle cx='16' cy='11' r='5' fill='%232f6a3c'/%3E%3Ccircle cx='10' cy='18' r='4.2' fill='%235d8f4a'/%3E%3Ccircle cx='22' cy='18' r='4.2' fill='%237eaa62'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
@@ -42,14 +42,25 @@
 </head>
 
 <body>
-  <a class="skip" href="#sakums">Pāriet uz saturu</a>
+  <a class="skip" href="#sakums" data-i18n="skip">Pāriet uz saturu</a>
   <header>
     <div class="container header-inner">
-      <a class="brand" href="#sakums" aria-label="Sociālās aprūpes centrs „Dižieres”">
+      <a class="brand" href="#sakums" aria-label="Sociālās aprūpes centrs „Dižieres”" data-i18n-aria-label="siteName">
         <img class="brand-logo" src="dizieres-logo.png" alt="" width="223" height="217">
       </a>
       <div class="header-tools">
-        <ul class="social" aria-label="Sociālie tīkli">
+        <div class="language-picker" data-language="lv" hidden>
+          <span class="language-face" aria-hidden="true">
+            <span class="language-flag"></span>
+            <span class="language-code">LV</span>
+          </span>
+          <select id="site-language" class="language-select" aria-label="Valoda" data-i18n-aria-label="language">
+            <option value="lv" lang="lv">Latviešu</option>
+            <option value="ru" lang="ru">Русский</option>
+            <option value="en" lang="en">English</option>
+          </select>
+        </div>
+        <ul class="social" aria-label="Sociālie tīkli" data-i18n-aria-label="social">
           <li>
             <a href="https://www.facebook.com/profile.php?id=61590666352729" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.2 8.5V6.7c0-.8.5-1.2 1.3-1.2H17V3h-2.3C12.2 3 11 4.5 11 6.8v1.7H9v2.8h2V21h3.4v-9.7h2.4l.4-2.8h-2.8z"/></svg>
@@ -66,16 +77,17 @@
             </a>
           </li>
         </ul>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="galvena-izvelne" aria-label="Atvērt izvēlni">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="galvena-izvelne" aria-label="Atvērt izvēlni" data-i18n-aria-label="openMenu">
           <span class="menu-bars" aria-hidden="true"></span>
         </button>
       </div>
       <div class="header-end">
-        <nav id="galvena-izvelne" aria-label="Galvenā izvēlne">
-          <a href="#par-mums">Par mums</a>
-          <a href="#aprupe">Mūsu pakalpojumi</a>
-          <a href="#cenas">Mūsu pakalpojumu cenas</a>
-          <a href="#kontakti">Sazinieties ar mums!</a>
+        <nav id="galvena-izvelne" aria-label="Galvenā izvēlne" data-i18n-aria-label="mainNav">
+          <a href="#par-mums" data-i18n="about">Par mums</a>
+          <a href="#aprupe" data-i18n="navServices">Pakalpojumi</a>
+          <a href="#cenas" data-i18n="navPrices">Pakalpojumu cenas</a>
+          <a href="#kontaktforma" data-i18n="navContact">Kontakti</a>
+          <a class="btn reservation-nav" href="#kontaktforma" data-reservation data-i18n="navNewPlaces">Jaunas vietas</a>
         </nav>
       </div>
     </div>
@@ -85,25 +97,25 @@
     <div class="container hero">
       <div class="hero-grid">
         <div class="hero-copy">
-          <h1>Sociālās aprūpes centrs „Dižieres”</h1>
-          <p class="subtitle">Vieta, kur rūpes kļūst par mājām.</p>
+          <h1 data-i18n="siteName">Sociālās aprūpes centrs „Dižieres”</h1>
+          <p class="subtitle" data-i18n="tagline">Vieta, kur rūpes kļūst par mājām.</p>
           <div class="btns">
-            <a class="btn" href="#kontakti">Sazinieties ar mums!</a>
-            <a class="btn btn-secondary" href="#cenas">Mūsu pakalpojumu cenas</a>
+            <a class="btn" href="#kontaktforma" data-i18n="contact">Sazinieties ar mums!</a>
+            <a class="btn btn-secondary" href="#cenas" data-i18n="prices">Mūsu pakalpojumu cenas</a>
           </div>
         </div>
         <figure class="photo-slot hero-photo">
-          <img src="dizieres-home.png" alt="Sociālās aprūpes centrs „Dižieres”" width="1126" height="664" fetchpriority="high">
+          <img src="dizieres-home.png" alt="Sociālās aprūpes centrs „Dižieres”" width="1126" height="664" fetchpriority="high" data-i18n-alt="siteName">
         </figure>
       </div>
       <section aria-labelledby="vertibas-title">
         <div class="section-header values-heading">
-          <h2 id="vertibas-title">Mūsu vērtības</h2>
+          <h2 id="vertibas-title" data-i18n="values">Mūsu vērtības</h2>
         </div>
         <ul class="promises">
-          <li>Daba un mierpilna vide</li>
-          <li>Profesionāla aprūpe</li>
-          <li>Ģimeniska vide</li>
+          <li data-i18n="nature">Daba un mierpilna vide</li>
+          <li data-i18n="professionalCare">Profesionāla aprūpe</li>
+          <li data-i18n="familySetting">Ģimeniska vide</li>
         </ul>
       </section>
     </div>
@@ -111,33 +123,43 @@
     <section class="content soft-section" id="par-mums" aria-labelledby="par-mums-title">
       <div class="container about-grid">
         <div class="section-header">
-          <h2 id="par-mums-title">Par mums</h2>
-          <p class="lead">Sociālās aprūpes centrs „Dižieres” nodrošina ilgstošas sociālās aprūpes un sociālās rehabilitācijas pakalpojumus senioriem un pilngadīgām personām, kurām vecuma, veselības stāvokļa vai funkcionālo traucējumu dēļ nepieciešams atbalsts ikdienā.</p>
-          <p>Mūsu mērķis ir nodrošināt cieņpilnu, drošu un pilnvērtīgu ikdienu ģimeniskā vidē, respektējot katra klienta individuālās vajadzības, intereses un dzīves pieredzi.</p>
-          <p>Sociālās aprūpes centrs „Dižieres” piedāvā ģimenisku vidi dabas ieskautā vietā, nodrošinot klientu individuālajām vajadzībām atbilstošu sociālo aprūpi, sociālo rehabilitāciju un veselības aprūpes organizēšanu.</p>
-          <p>Piedāvājam arī pansijas tipa izmitināšanu personām, kuras vēlas dzīvot mierpilnā vidē, saglabājot savu patstāvību.</p>
-          <p>Mēs rūpējamies ne tikai par klientu ikdienas vajadzībām, bet arī par viņu emocionālo labsajūtu, socializēšanās iespējām un dzīves kvalitāti.</p>
-          <p>Pie mums ikviens ir gaidīts, cienīts un novērtēts. Aicinām iepazīties ar mūsu centru klātienē!</p>
+          <h2 id="par-mums-title" data-i18n="about">Par mums</h2>
+          <p class="lead" data-i18n="intro">Sociālās aprūpes centrs „Dižieres” nodrošina ilgstošas sociālās aprūpes un sociālās rehabilitācijas pakalpojumus senioriem un pilngadīgām personām, kurām vecuma, veselības stāvokļa vai funkcionālo traucējumu dēļ nepieciešams atbalsts ikdienā.</p>
+          <p data-i18n="mission">Mūsu mērķis ir nodrošināt cieņpilnu, drošu un pilnvērtīgu ikdienu ģimeniskā vidē, respektējot katra klienta individuālās vajadzības, intereses un dzīves pieredzi.</p>
+          <p data-i18n="careApproach">Sociālās aprūpes centrs „Dižieres” piedāvā ģimenisku vidi dabas ieskautā vietā, nodrošinot klientu individuālajām vajadzībām atbilstošu sociālo aprūpi, sociālo rehabilitāciju un veselības aprūpes organizēšanu.</p>
+          <p data-i18n="independentLiving">Piedāvājam arī pansijas tipa izmitināšanu personām, kuras vēlas dzīvot mierpilnā vidē, saglabājot savu patstāvību.</p>
+          <p data-i18n="wellbeing">Mēs rūpējamies ne tikai par klientu ikdienas vajadzībām, bet arī par viņu emocionālo labsajūtu, socializēšanās iespējām un dzīves kvalitāti.</p>
+          <p data-i18n="welcome">Pie mums ikviens ir gaidīts, cienīts un novērtēts. Aicinām iepazīties ar mūsu centru klātienē!</p>
         </div>
-        <figure class="photo-slot about-photo">
-          <img src="aprupes-pakalpojumi.png" alt="" width="871" height="1324">
-        </figure>
+        <div class="about-gallery" id="about-gallery" role="group" aria-label="Centra foto galerija" data-i18n-aria-label="galleryLabel">
+          <div class="photo-slot about-photo">
+            <img src="Photos/Par_mums_1.jpeg" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="gallery-controls" hidden>
+            <button type="button" class="gallery-playback" aria-pressed="false" aria-label="Apturēt automātisku foto maiņu" data-i18n-aria-label="galleryPause">
+              <span aria-hidden="true">❚❚</span>
+            </button>
+            <button type="button" class="gallery-prev" aria-label="Iepriekšējais foto" data-i18n-aria-label="galleryPrevious"><span aria-hidden="true">←</span></button>
+            <span class="gallery-count" aria-hidden="true"></span>
+            <button type="button" class="gallery-next" aria-label="Nākamais foto" data-i18n-aria-label="galleryNext"><span aria-hidden="true">→</span></button>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="content" id="aprupe" aria-labelledby="aprupe-title">
       <div class="container">
         <div class="section-header">
-          <h2 id="aprupe-title">Mūsu pakalpojumi</h2>
+          <h2 id="aprupe-title" data-i18n="services">Mūsu pakalpojumi</h2>
         </div>
         <ul class="care-list">
-          <li>Diennakts sociālā aprūpe.</li>
-          <li>Izmitināšana mājīgās divvietīgās istabās.</li>
-          <li>Ēdināšana.</li>
-          <li>Veselības aprūpes organizēšana.</li>
-          <li>Sociālā rehabilitācija.</li>
-          <li>Individuāla pieeja un atbalsts ikdienā.</li>
-          <li>Saturīga brīvā laika pavadīšana un klientu spējām pielāgotas aktivitātes.</li>
+          <li data-i18n="roundTheClock">Diennakts sociālā aprūpe.</li>
+          <li data-i18n="cosyRooms">Izmitināšana mājīgās divvietīgās istabās.</li>
+          <li data-i18n="meals">Ēdināšana.</li>
+          <li data-i18n="healthcare">Veselības aprūpes organizēšana.</li>
+          <li data-i18n="rehabilitationService">Sociālā rehabilitācija.</li>
+          <li data-i18n="dailySupport">Individuāla pieeja un atbalsts ikdienā.</li>
+          <li data-i18n="leisure">Saturīga brīvā laika pavadīšana un klientu spējām pielāgotas aktivitātes.</li>
         </ul>
       </div>
     </section>
@@ -145,38 +167,38 @@
     <section class="content soft-section" id="cenas" aria-labelledby="cenas-title">
       <div class="container">
         <div class="section-header">
-          <h2 id="cenas-title">Mūsu pakalpojumu cenas</h2>
-          <p class="lead">Cenas norādītas par diennakti vienai personai.</p>
+          <h2 id="cenas-title" data-i18n="prices">Mūsu pakalpojumu cenas</h2>
+          <p class="lead" data-i18n="priceBasis">Cenas norādītas par diennakti vienai personai.</p>
         </div>
         <div class="price-grid">
           <article class="price">
-            <h3>Pansijas tipa izmitināšana — 30,00–36,00 €</h3>
-            <p>Piemērota personām, kuras spēj patstāvīgi veikt ikdienas pašaprūpi un vēlas dzīvot mierīgā vidē.</p>
+            <h3 data-i18n="boardingPrice">Pansijas tipa izmitināšana — 30,00–36,00 €</h3>
+            <p data-i18n="boardingDescription">Piemērota personām, kuras spēj patstāvīgi veikt ikdienas pašaprūpi un vēlas dzīvot mierīgā vidē.</p>
             <ul>
-              <li>Izmitināšana divvietīgā istabā.</li>
-              <li>Ēdināšana.</li>
-              <li>Pakalpojums neietver individuālu aprūpi.</li>
+              <li data-i18n="twinRoom">Izmitināšana divvietīgā istabā.</li>
+              <li data-i18n="meals">Ēdināšana.</li>
+              <li data-i18n="noPersonalCare">Pakalpojums neietver individuālu aprūpi.</li>
             </ul>
           </article>
           <article class="price">
-            <h3>Trešais (III) aprūpes līmenis — 42,80 €</h3>
-            <p>Piemērots personām ar izteiktiem funkcionāliem ierobežojumiem, kurām nepieciešama regulāra palīdzība ikdienā un pašaprūpē.</p>
+            <h3 data-i18n="levelThreePrice">Trešais (III) aprūpes līmenis — 42,80 €</h3>
+            <p data-i18n="levelThreeDescription">Piemērots personām ar izteiktiem funkcionāliem ierobežojumiem, kurām nepieciešama regulāra palīdzība ikdienā un pašaprūpē.</p>
             <ul>
-              <li>Izmitināšana divvietīgā istabā un ēdināšana.</li>
-              <li>Palīdzība personīgajā higiēnā, ģērbšanās, ēšanas un pārvietošanās laikā.</li>
-              <li>Diennakts aprūpe un uzraudzība atbilstoši individuālajām vajadzībām.</li>
-              <li>Gultasveļa, higiēnas nodrošināšana, veļas mazgāšana un telpu uzkopšana.</li>
-              <li>Veselības aprūpes organizēšana, atbalsts ārsta nozīmēto medikamentu lietošanā.</li>
-              <li>Sociālā rehabilitācija un individuālajām spējām pielāgotas aktivitātes.</li>
-              <li>Medikamentiem un inkontinences līdzekļiem cenā iekļauti50,00 € kalendārajā mēnesī (par papildus izdevumiem tiek izrakstīts rēķins nākamā mēneša pirmajā datumā ).</li>
+              <li data-i18n="roomAndMeals">Izmitināšana divvietīgā istabā un ēdināšana.</li>
+              <li data-i18n="personalAssistance">Palīdzība personīgajā higiēnā, ģērbšanās, ēšanas un pārvietošanās laikā.</li>
+              <li data-i18n="careAndSupervision">Diennakts aprūpe un uzraudzība atbilstoši individuālajām vajadzībām.</li>
+              <li data-i18n="housekeeping">Gultasveļa, higiēnas nodrošināšana, veļas mazgāšana un telpu uzkopšana.</li>
+              <li data-i18n="medicationSupport">Veselības aprūpes organizēšana, atbalsts ārsta nozīmēto medikamentu lietošanā.</li>
+              <li data-i18n="adaptedActivities">Sociālā rehabilitācija un individuālajām spējām pielāgotas aktivitātes.</li>
+              <li data-i18n="medicationAllowance">Medikamentiem un inkontinences līdzekļiem cenā iekļauti50,00 € kalendārajā mēnesī (par papildus izdevumiem tiek izrakstīts rēķins nākamā mēneša pirmajā datumā ).</li>
             </ul>
           </article>
           <article class="price">
-            <h3>Ceturtais (IV) aprūpes līmenis — no 46,00 €</h3>
-            <p>Piemērots personām ar ļoti izteiktiem funkcionāliem ierobežojumiem, kurām nepieciešama pilna palīdzība pašaprūpē.</p>
+            <h3 data-i18n="levelFourPrice">Ceturtais (IV) aprūpes līmenis — no 46,00 €</h3>
+            <p data-i18n="levelFourDescription">Piemērots personām ar ļoti izteiktiem funkcionāliem ierobežojumiem, kurām nepieciešama pilna palīdzība pašaprūpē.</p>
             <ul>
-              <li>Ietver III līmeņa pakalpojumus, kā arī pastiprinātu palīdzību ķermeņa kopšanā, ēšanā, pozicionēšanā un pārvietošanā, inkontinences aprūpi, izgulējumu profilaksi un klienta stāvokļa novērošanu atbilstoši individuālajām vajadzībām.</li>
-              <li>Medikamentiem un inkontinences līdzekļiem cenā iekļauti50,00 € kalendārajā mēnesī (par papildus izdevumiem tiek izrakstīts rēķins nākamā mēneša pirmajā datumā ).</li>
+              <li data-i18n="enhancedCareDescription">Ietver III līmeņa pakalpojumus, kā arī pastiprinātu palīdzību ķermeņa kopšanā, ēšanā, pozicionēšanā un pārvietošanā, inkontinences aprūpi, izgulējumu profilaksi un klienta stāvokļa novērošanu atbilstoši individuālajām vajadzībām.</li>
+              <li data-i18n="medicationAllowance">Medikamentiem un inkontinences līdzekļiem cenā iekļauti50,00 € kalendārajā mēnesī (par papildus izdevumiem tiek izrakstīts rēķins nākamā mēneša pirmajā datumā ).</li>
             </ul>
           </article>
         </div>
@@ -186,12 +208,12 @@
     <section class="content" id="papildu-pakalpojumi" aria-labelledby="papildu-title">
       <div class="container">
         <div class="section-header">
-          <h2 id="papildu-title">Papildu pakalpojumi un apraksts</h2>
+          <h2 id="papildu-title" data-i18n="additionalServices">Papildu pakalpojumi un apraksts</h2>
         </div>
         <article class="price">
-          <h3>Īslaicīga izmitināšana un sociālā aprūpe — no 50,00 €</h3>
-          <p>Piemērota personām, kurām nepieciešama īslaicīga palīdzība ikdienā, piemēram, pēc ārstēšanās stacionārā vai laikā, kad tuvinieki nevar nodrošināt nepieciešamo aprūpi. Pakalpojuma saturs tiek noteikts individuāli.</p>
-          <p>Īpašos gadījumos pakalpojuma maksa tiek noteikta individuāli, izvērtējot klienta aprūpes vajadzības un nepieciešamo pakalpojumu apjomu.</p>
+          <h3 data-i18n="shortStayPrice">Īslaicīga izmitināšana un sociālā aprūpe — no 50,00 €</h3>
+          <p data-i18n="shortStayDescription">Piemērota personām, kurām nepieciešama īslaicīga palīdzība ikdienā, piemēram, pēc ārstēšanās stacionārā vai laikā, kad tuvinieki nevar nodrošināt nepieciešamo aprūpi. Pakalpojuma saturs tiek noteikts individuāli.</p>
+          <p data-i18n="individualPrice">Īpašos gadījumos pakalpojuma maksa tiek noteikta individuāli, izvērtējot klienta aprūpes vajadzības un nepieciešamo pakalpojumu apjomu.</p>
         </article>
       </div>
     </section>
@@ -199,44 +221,125 @@
     <section class="content soft-section" id="salidzinajums" aria-labelledby="salidzinajums-title">
       <div class="container">
         <div class="section-header">
-          <h2 id="salidzinajums-title">Pakalpojumu salīdzinājums</h2>
+          <h2 id="salidzinajums-title" data-i18n="comparison">Pakalpojumu salīdzinājums</h2>
         </div>
         <div class="table-wrap" role="region" aria-labelledby="salidzinajums-title" tabindex="0">
           <table>
             <thead>
-              <tr><th scope="col">Pakalpojums</th><th scope="col">Pansija</th><th scope="col">III līmenis</th><th scope="col">IV līmenis</th></tr>
+              <tr><th scope="col" data-i18n="service">Pakalpojums</th><th scope="col" data-i18n="boarding">Pansija</th><th scope="col" data-i18n="levelThree">III līmenis</th><th scope="col" data-i18n="levelFour">IV līmenis</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Izmitināšana un ēdināšana</th><td>Jā</td><td>Jā</td><td>Jā</td></tr>
-              <tr><th scope="row">Sociālā aprūpe</th><td>Nē</td><td>Jā</td><td>Jā</td></tr>
-              <tr><th scope="row">Palīdzība pašaprūpē</th><td>Nē</td><td>Jā</td><td>Jā</td></tr>
-              <tr><th scope="row">Sociālā rehabilitācija</th><td>Nē</td><td>Jā</td><td>Jā</td></tr>
-              <tr><th scope="row">Pastiprināta aprūpe</th><td>Nē</td><td>Pēc vajadzības</td><td>Jā</td></tr>
-              <tr><th scope="row">Cena diennaktī</th><td>30–36 €</td><td>42,80 €</td><td>No 46 €</td></tr>
+              <tr><th scope="row" data-i18n="accommodationAndMeals">Izmitināšana un ēdināšana</th><td data-i18n="yes">Jā</td><td data-i18n="yes">Jā</td><td data-i18n="yes">Jā</td></tr>
+              <tr><th scope="row" data-i18n="socialCare">Sociālā aprūpe</th><td data-i18n="no">Nē</td><td data-i18n="yes">Jā</td><td data-i18n="yes">Jā</td></tr>
+              <tr><th scope="row" data-i18n="selfCare">Palīdzība pašaprūpē</th><td data-i18n="no">Nē</td><td data-i18n="yes">Jā</td><td data-i18n="yes">Jā</td></tr>
+              <tr><th scope="row" data-i18n="rehabilitation">Sociālā rehabilitācija</th><td data-i18n="no">Nē</td><td data-i18n="yes">Jā</td><td data-i18n="yes">Jā</td></tr>
+              <tr><th scope="row" data-i18n="enhancedCare">Pastiprināta aprūpe</th><td data-i18n="no">Nē</td><td data-i18n="asNeeded">Pēc vajadzības</td><td data-i18n="yes">Jā</td></tr>
+              <tr><th scope="row" data-i18n="dailyPrice">Cena diennaktī</th><td data-i18n="boardingDaily">30–36 €</td><td data-i18n="levelThreeDaily">42,80 €</td><td data-i18n="fromFortySix">No 46 €</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <section class="content" id="kontakti" aria-labelledby="kontakti-title">
+    <section class="content" id="vietu-rezervacija" aria-labelledby="rezervacija-title">
+      <div class="container">
+        <div class="reservation-card">
+          <p class="eyebrow" data-i18n="siteName">Sociālās aprūpes centrs „Dižieres”</p>
+          <p class="reservation-intro" data-i18n="reservationIntro">Mēs paplašināmies!</p>
+          <h2 id="rezervacija-title" data-i18n="reservationTitle">18 jaunas vietas</h2>
+          <p data-i18n="reservationAvailability">Jau drīzumā mūsu ģimenei varēs pievienoties vēl 18 jauni klienti.</p>
+          <p data-i18n="reservationInvitation">Parūpējieties par sava tuvinieka nākotni savlaicīgi!</p>
+          <a class="btn" href="#kontaktforma" data-reservation data-i18n="reservationAction">Piesakieties vietas rezervācijai</a>
+          <p class="reservation-note" data-i18n="reservationNote">Profesionāla aprūpe. Ģimeniska vide. Cieņpilna ikdiena.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content" id="kontaktforma" aria-labelledby="kontaktforma-title">
       <div class="container">
         <div class="section-header">
-          <h2 id="kontakti-title">Sazinieties ar mums!</h2>
+          <h2 id="kontaktforma-title" data-i18n="contactFormTitle">Uzrakstiet mums</h2>
+        </div>
+        <form class="form-card" id="contact-form" action="mailto:info@dizieres.lv" method="post" enctype="text/plain" aria-labelledby="kontaktforma-title">
+          <div class="form-grid">
+            <div class="form-pair">
+              <div class="field">
+                <label for="contact-name" data-i18n="contactName">Vārds un uzvārds</label>
+                <input id="contact-name" name="name" autocomplete="name" placeholder="Vārds, uzvārds" data-i18n-placeholder="contactNameExample" required maxlength="120">
+              </div>
+              <div class="field">
+                <label for="contact-phone" data-i18n="contactPhone">Tālruņa numurs</label>
+                <input id="contact-phone" name="phone" type="tel" autocomplete="tel" placeholder="+371 …" maxlength="40">
+              </div>
+            </div>
+            <div class="field">
+              <label for="contact-email" data-i18n="contactEmail">E-pasta adrese</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="vards@piemers.lv" data-i18n-placeholder="contactEmailExample" required maxlength="254">
+            </div>
+            <div class="field">
+              <label for="contact-care" data-i18n="contactCareType">Par ko vēlaties interesēties?</label>
+              <select id="contact-care" name="care">
+                <option value="" data-i18n="contactChooseCare">Izvēlieties tematu</option>
+                <option value="reservation" data-i18n="contactReservation">Rezervēt vietu</option>
+                <option value="general" data-i18n="contactGeneral">Vispārīgs jautājums</option>
+                <option value="boarding" data-i18n="contactBoarding">Pansijas tipa izmitināšana</option>
+                <option value="level-iii" data-i18n="contactLevelThree">Trešais (III) aprūpes līmenis</option>
+                <option value="level-iv" data-i18n="contactLevelFour">Ceturtais (IV) aprūpes līmenis</option>
+                <option value="short-stay" data-i18n="contactShortStay">Īslaicīga izmitināšana un sociālā aprūpe</option>
+                <option value="prices-availability" data-i18n="contactPricesAvailability">Cenas un brīvās vietas</option>
+              </select>
+            </div>
+            <fieldset class="form-pair resident-fields" id="resident-fields" disabled hidden>
+              <div class="field">
+                <label for="contact-resident" data-i18n="contactResident">Nākamā iemītnieka vārds un uzvārds</label>
+                <input id="contact-resident" name="resident" maxlength="120">
+              </div>
+              <div class="field">
+                <label for="contact-age" data-i18n="contactAge">Vecums</label>
+                <input id="contact-age" name="age" type="number" min="0" step="1" inputmode="numeric">
+              </div>
+              <div class="field">
+                <label for="contact-relationship" data-i18n="contactRelationship">Radniecība (pamats)</label>
+                <input id="contact-relationship" name="relationship" maxlength="120">
+              </div>
+              <div class="field">
+                <label for="contact-arrival" data-i18n="contactArrival">Plānotā ierašanās</label>
+                <input id="contact-arrival" name="arrival" type="date">
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="contact-message" data-i18n="contactMessage">Ziņa</label>
+              <textarea id="contact-message" name="message" rows="3" required maxlength="1200"></textarea>
+            </div>
+          </div>
+          <p class="hint" id="contact-email-hint" data-i18n="contactEmailHint">Pēc lietotnes atvēršanas nosūtiet sagatavoto ziņu no sava e-pasta.</p>
+          <button class="btn" type="submit" aria-describedby="contact-email-hint">
+            <span data-i18n="contactOpenEmail">Sagatavot e-pastu</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section class="content soft-section" id="kontakti" aria-labelledby="kontakti-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="kontakti-title" data-i18n="contact">Sazinieties ar mums!</h2>
         </div>
         <ul class="contact-list">
           <li><span><a href="tel:+37120712333">+371 20712333</a> | <a href="tel:+37120684222">+371 20684222</a></span></li>
           <li><span><a href="mailto:info@dizieres.lv">info@dizieres.lv</a> | <a href="https://www.dizieres.lv">www.dizieres.lv</a></span></li>
-          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=57.325646%2C22.259612" target="_blank" rel="noopener noreferrer">Stikli, Puzes pagasts, Ventspils novads, LV-3613</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=57.325646%2C22.259612" target="_blank" rel="noopener noreferrer" data-i18n="address">Stikli, Puzes pagasts, Ventspils novads, LV-3613</a></li>
         </ul>
       </div>
     </section>
   </main>
   <footer>
     <div class="container footer-content">
-      <a href="#sakums">Sociālās aprūpes centrs „Dižieres”</a>
+      <a href="#sakums" data-i18n="siteName">Sociālās aprūpes centrs „Dižieres”</a>
     </div>
   </footer>
+  <script src="translations.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 
