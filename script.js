@@ -127,7 +127,7 @@ if (contactForm) {
   var contactMessages = {
     contactSending: 'Sūta…',
     contactSent: 'Paldies! Jūsu ziņa ir nosūtīta. Sazināsimies ar jums tuvākajā laikā.',
-    contactFailed: 'Neizdevās nosūtīt ziņu. Lūdzu, mēģiniet vēlreiz vai zvaniet +371 20712333.'
+    contactFailed: 'Neizdevās nosūtīt ziņu. Lūdzu, mēģiniet vēlreiz vai zvaniet +371 20684222.'
   };
   function contactText(key) {
     var copy = siteLanguage !== 'lv' && typeof siteTranslations !== 'undefined' ? siteTranslations[siteLanguage] : null;
