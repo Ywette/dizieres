@@ -43,40 +43,54 @@
 
 <body>
   <a class="skip" href="#sakums" data-i18n="skip">Pāriet uz saturu</a>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <p class="topbar-phones">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg>
+        <a href="tel:+37120712333">+371 20712333</a>
+        <span class="topbar-sep" aria-hidden="true">|</span>
+        <a class="topbar-phone-2" href="tel:+37120684222">+371 20684222</a>
+      </p>
+      <ul class="social" aria-label="Sociālie tīkli" data-i18n-aria-label="social">
+        <li>
+          <a href="https://www.facebook.com/profile.php?id=61590666352729" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.2 8.5V6.7c0-.8.5-1.2 1.3-1.2H17V3h-2.3C12.2 3 11 4.5 11 6.8v1.7H9v2.8h2V21h3.4v-9.7h2.4l.4-2.8h-2.8z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.tiktok.com/@dizieres" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.6 3c.4 2.6 1.9 4.4 4.4 4.7v2.6a7.2 7.2 0 0 1-4.2-1.4v6.5a5.8 5.8 0 1 1-5.8-5.8c.3 0 .5 0 .8.1v2.7a3.1 3.1 0 1 0 2.2 3V3h2.6z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/dizieres" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M8 3.5h8A4.5 4.5 0 0 1 20.5 8v8a4.5 4.5 0 0 1-4.5 4.5H8A4.5 4.5 0 0 1 3.5 16V8A4.5 4.5 0 0 1 8 3.5zm0 1.8A2.7 2.7 0 0 0 5.3 8v8A2.7 2.7 0 0 0 8 18.7h8A2.7 2.7 0 0 0 18.7 16V8A2.7 2.7 0 0 0 16 5.3H8zM12 8.2a3.8 3.8 0 1 1 0 7.6 3.8 3.8 0 0 1 0-7.6zm0 1.8a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm4.4-2.6a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1z"/></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
   <header>
     <div class="container header-inner">
       <a class="brand" href="#sakums" aria-label="Sociālās aprūpes centrs „Dižieres”" data-i18n-aria-label="siteName">
-        <img class="brand-logo" src="dizieres-logo.png" alt="" width="223" height="217">
+        <img class="brand-logo" src="Photos/dizieres-logo.png" alt="" width="223" height="217">
       </a>
+      <p class="header-phones">
+        <a href="tel:+37120712333" aria-label="+371 20712333"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg>20712333</a>
+        <a href="tel:+37120684222" aria-label="+371 20684222"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg>20684222</a>
+      </p>
       <div class="header-tools">
         <div class="language-picker" data-language="lv" hidden>
-          <span class="language-face" aria-hidden="true">
-            <span class="language-flag"></span>
+          <button type="button" class="language-face" aria-haspopup="true" aria-expanded="false" aria-controls="language-menu" aria-label="Valoda" data-i18n-aria-label="language">
+            <span class="language-flag" data-flag="lv" aria-hidden="true"></span>
             <span class="language-code">LV</span>
-          </span>
-          <select id="site-language" class="language-select" aria-label="Valoda" data-i18n-aria-label="language">
-            <option value="lv" lang="lv">Latviešu</option>
-            <option value="ru" lang="ru">Русский</option>
-            <option value="en" lang="en">English</option>
-          </select>
+          </button>
+          <ul class="language-menu" id="language-menu" hidden>
+            <li><button type="button" data-lang="lv" lang="lv" aria-label="Latviešu"><span class="language-flag" data-flag="lv" aria-hidden="true"></span>LV</button></li>
+            <li><button type="button" data-lang="ru" lang="ru" aria-label="Русский"><span class="language-flag" data-flag="ru" aria-hidden="true"></span>RU</button></li>
+            <li><button type="button" data-lang="en" lang="en" aria-label="English"><span class="language-flag" data-flag="en" aria-hidden="true"></span>ENG</button></li>
+          </ul>
         </div>
-        <ul class="social" aria-label="Sociālie tīkli" data-i18n-aria-label="social">
-          <li>
-            <a href="https://www.facebook.com/profile.php?id=61590666352729" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.2 8.5V6.7c0-.8.5-1.2 1.3-1.2H17V3h-2.3C12.2 3 11 4.5 11 6.8v1.7H9v2.8h2V21h3.4v-9.7h2.4l.4-2.8h-2.8z"/></svg>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.tiktok.com/@dizieres" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.6 3c.4 2.6 1.9 4.4 4.4 4.7v2.6a7.2 7.2 0 0 1-4.2-1.4v6.5a5.8 5.8 0 1 1-5.8-5.8c.3 0 .5 0 .8.1v2.7a3.1 3.1 0 1 0 2.2 3V3h2.6z"/></svg>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.instagram.com/dizieres" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M8 3.5h8A4.5 4.5 0 0 1 20.5 8v8a4.5 4.5 0 0 1-4.5 4.5H8A4.5 4.5 0 0 1 3.5 16V8A4.5 4.5 0 0 1 8 3.5zm0 1.8A2.7 2.7 0 0 0 5.3 8v8A2.7 2.7 0 0 0 8 18.7h8A2.7 2.7 0 0 0 18.7 16V8A2.7 2.7 0 0 0 16 5.3H8zM12 8.2a3.8 3.8 0 1 1 0 7.6 3.8 3.8 0 0 1 0-7.6zm0 1.8a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm4.4-2.6a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1z"/></svg>
-            </a>
-          </li>
-        </ul>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="galvena-izvelne" aria-label="Atvērt izvēlni" data-i18n-aria-label="openMenu">
           <span class="menu-bars" aria-hidden="true"></span>
         </button>
@@ -86,7 +100,6 @@
           <a href="#par-mums" data-i18n="about">Par mums</a>
           <a href="#aprupe" data-i18n="navServices">Pakalpojumi</a>
           <a href="#cenas" data-i18n="navPrices">Pakalpojumu cenas</a>
-          <a href="#kontaktforma" data-i18n="navContact">Kontakti</a>
           <a class="btn reservation-nav" href="#kontaktforma" data-reservation data-i18n="navNewPlaces">Jaunas vietas</a>
         </nav>
       </div>
@@ -105,68 +118,141 @@
           </div>
         </div>
         <figure class="photo-slot hero-photo">
-          <img src="dizieres-home.png" alt="Sociālās aprūpes centrs „Dižieres”" width="1126" height="664" fetchpriority="high" data-i18n-alt="siteName">
+          <img src="Photos/web/dizieres-home.webp" alt="Sociālās aprūpes centra „Dižieres” ēka zaļumos Puzes pagastā, Ventspils novadā" width="1448" height="1086" fetchpriority="high" data-i18n-alt="heroPhotoAlt">
         </figure>
       </div>
-      <section aria-labelledby="vertibas-title">
+      <section class="values" aria-labelledby="vertibas-title">
         <div class="section-header values-heading">
+          <p class="eyebrow" data-i18n="valuesEyebrow">Kāpēc „Dižieres”</p>
           <h2 id="vertibas-title" data-i18n="values">Mūsu vērtības</h2>
         </div>
-        <ul class="promises">
-          <li data-i18n="nature">Daba un mierpilna vide</li>
-          <li data-i18n="professionalCare">Profesionāla aprūpe</li>
-          <li data-i18n="familySetting">Ģimeniska vide</li>
+        <ul class="values-grid">
+          <li class="value-card">
+            <span class="value-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5.5-13 15-14-.5 9.5-6 15-14 15"/><path d="M5 19c3-4 6.5-7 10-9"/></svg></span>
+            <h3 data-i18n="nature">Daba un mierpilna vide</h3>
+          </li>
+          <li class="value-card">
+            <span class="value-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M9.5 11.5h5M12 9v5"/></svg></span>
+            <h3 data-i18n="professionalCare">Profesionāla aprūpe</h3>
+          </li>
+          <li class="value-card">
+            <span class="value-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 9.5V19h12V9.5"/><path d="M12 17s-2.6-1.6-2.6-3.3a1.3 1.3 0 0 1 2.6-.5 1.3 1.3 0 0 1 2.6.5C14.6 15.4 12 17 12 17z"/></svg></span>
+            <h3 data-i18n="familySetting">Ģimeniska vide</h3>
+          </li>
         </ul>
       </section>
     </div>
 
     <section class="content soft-section" id="par-mums" aria-labelledby="par-mums-title">
-      <div class="container about-grid">
+      <div class="container">
         <div class="section-header">
+          <p class="eyebrow" data-i18n="aboutEyebrow">Iepazīstieties ar mums</p>
           <h2 id="par-mums-title" data-i18n="about">Par mums</h2>
-          <p class="lead" data-i18n="intro">Sociālās aprūpes centrs „Dižieres” nodrošina ilgstošas sociālās aprūpes un sociālās rehabilitācijas pakalpojumus senioriem un pilngadīgām personām, kurām vecuma, veselības stāvokļa vai funkcionālo traucējumu dēļ nepieciešams atbalsts ikdienā.</p>
-          <p data-i18n="mission">Mūsu mērķis ir nodrošināt cieņpilnu, drošu un pilnvērtīgu ikdienu ģimeniskā vidē, respektējot katra klienta individuālās vajadzības, intereses un dzīves pieredzi.</p>
-          <p data-i18n="careApproach">Sociālās aprūpes centrs „Dižieres” piedāvā ģimenisku vidi dabas ieskautā vietā, nodrošinot klientu individuālajām vajadzībām atbilstošu sociālo aprūpi, sociālo rehabilitāciju un veselības aprūpes organizēšanu.</p>
-          <p data-i18n="independentLiving">Piedāvājam arī pansijas tipa izmitināšanu personām, kuras vēlas dzīvot mierpilnā vidē, saglabājot savu patstāvību.</p>
-          <p data-i18n="wellbeing">Mēs rūpējamies ne tikai par klientu ikdienas vajadzībām, bet arī par viņu emocionālo labsajūtu, socializēšanās iespējām un dzīves kvalitāti.</p>
-          <p data-i18n="welcome">Pie mums ikviens ir gaidīts, cienīts un novērtēts. Aicinām iepazīties ar mūsu centru klātienē!</p>
         </div>
-        <div class="about-gallery" id="about-gallery" role="group" aria-label="Centra foto galerija" data-i18n-aria-label="galleryLabel">
-          <div class="photo-slot about-photo">
-            <img src="Photos/Par_mums_1.jpeg" alt="" loading="lazy" decoding="async">
+        <div class="about-grid">
+          <div class="about-text">
+            <p class="lead" data-i18n="intro">Sociālās aprūpes centrs „Dižieres” nodrošina ilgstošas sociālās aprūpes un sociālās rehabilitācijas pakalpojumus senioriem un pilngadīgām personām, kurām vecuma, veselības stāvokļa vai funkcionālo traucējumu dēļ nepieciešams atbalsts ikdienā.</p>
+            <p data-i18n="mission">Mūsu mērķis ir nodrošināt cieņpilnu, drošu un pilnvērtīgu ikdienu ģimeniskā vidē, respektējot katra klienta individuālās vajadzības, intereses un dzīves pieredzi.</p>
+            <p data-i18n="careApproach">Sociālās aprūpes centrs „Dižieres” piedāvā ģimenisku vidi dabas ieskautā vietā, nodrošinot klientu individuālajām vajadzībām atbilstošu sociālo aprūpi, sociālo rehabilitāciju un veselības aprūpes organizēšanu.</p>
+            <p data-i18n="independentLiving">Piedāvājam arī pansijas tipa izmitināšanu personām, kuras vēlas dzīvot mierpilnā vidē, saglabājot savu patstāvību.</p>
+            <p data-i18n="wellbeing">Mēs rūpējamies ne tikai par klientu ikdienas vajadzībām, bet arī par viņu emocionālo labsajūtu, socializēšanās iespējām un dzīves kvalitāti.</p>
+            <p data-i18n="welcome">Pie mums ikviens ir gaidīts, cienīts un novērtēts. Aicinām iepazīties ar mūsu centru klātienē!</p>
           </div>
-          <div class="gallery-controls" hidden>
-            <button type="button" class="gallery-playback" aria-pressed="false" aria-label="Apturēt automātisku foto maiņu" data-i18n-aria-label="galleryPause">
-              <span aria-hidden="true">❚❚</span>
-            </button>
-            <button type="button" class="gallery-prev" aria-label="Iepriekšējais foto" data-i18n-aria-label="galleryPrevious"><span aria-hidden="true">←</span></button>
-            <span class="gallery-count" aria-hidden="true"></span>
-            <button type="button" class="gallery-next" aria-label="Nākamais foto" data-i18n-aria-label="galleryNext"><span aria-hidden="true">→</span></button>
-          </div>
+          <figure class="photo-slot about-photo">
+            <img src="Photos/web/senioru-aprupe-dizieres.webp" alt="Aprūpētāja sirsnīgi sarunājas ar seniori — senioru aprūpe sociālās aprūpes centrā „Dižieres”" width="1086" height="1448" loading="lazy" decoding="async" data-i18n-alt="aboutPhotoAlt">
+          </figure>
         </div>
       </div>
     </section>
 
-    <section class="content" id="aprupe" aria-labelledby="aprupe-title">
+    <section class="content" id="galerija" aria-labelledby="galerija-title">
       <div class="container">
         <div class="section-header">
+          <p class="eyebrow" data-i18n="galleryEyebrow">Mūsu ikdiena</p>
+          <h2 id="galerija-title" data-i18n="galleryTitle">Galerija</h2>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-item">
+            <img src="Photos/web/dizieres-noskana.webp" alt="Ziedošs kalanhoja augs iemītnieka istabā sociālās aprūpes centrā „Dižieres”" width="1200" height="1600" loading="lazy" decoding="async" data-i18n-alt="galleryMood">
+          </figure>
+          <figure class="gallery-item">
+            <img src="Photos/web/svetku-aktivitates.webp" alt="Latvijas dzimšanas dienai izkrāsotas Latvijas kartes — svētku aktivitāte senioriem centrā „Dižieres”" width="1600" height="1200" loading="lazy" decoding="async" data-i18n-alt="galleryHoliday">
+          </figure>
+          <figure class="gallery-item">
+            <img src="Photos/web/pastaiga-ektivitate.webp" alt="Iemītnieki ar aprūpētāju pastaigā pa koku aleju pie sociālās aprūpes centra „Dižieres” Puzes pagastā" width="1200" height="1600" loading="lazy" decoding="async" data-i18n-alt="galleryWalk">
+          </figure>
+          <figure class="gallery-item">
+            <img src="Photos/web/uzkodas-aktivitate-garsigi.webp" alt="Svētku galds ar mājās gatavotiem ēdieniem — ēdināšana senioriem centrā „Dižieres”" width="1600" height="1200" loading="lazy" decoding="async" data-i18n-alt="gallerySnacks">
+          </figure>
+          <figure class="gallery-item">
+            <img src="Photos/web/svetku-mielasts.webp" alt="Iemītnieki kopā svin Latvijas dzimšanas dienu pie svētku galda sociālās aprūpes centrā „Dižieres”" width="1200" height="1600" loading="lazy" decoding="async" data-i18n-alt="galleryFeast">
+          </figure>
+          <figure class="gallery-item">
+            <img src="Photos/web/dizieres_eka.webp" alt="Sociālās aprūpes centra „Dižieres” ēka un sēta Puzes pagastā, Ventspils novadā" width="621" height="350" loading="lazy" decoding="async" data-i18n-alt="galleryBuilding">
+          </figure>
+          <figure class="gallery-item">
+            <img src="Photos/web/socialais-aprupes-nams-dizieres.webp" alt="Mājīga divvietīga istaba sociālās aprūpes centrā „Dižieres”" width="1200" height="1600" loading="lazy" decoding="async" data-i18n-alt="galleryHouse">
+          </figure>
+          <figure class="gallery-item">
+            <img src="Photos/web/dizieres-home.webp" alt="Sociālās aprūpes centra „Dižieres” ēka zaļumos Puzes pagastā, Ventspils novadā" width="1448" height="1086" loading="lazy" decoding="async" data-i18n-alt="heroPhotoAlt">
+          </figure>
+          <figure class="gallery-item">
+            <img src="Photos/web/istabina-dizieres-socialais-aprupes-nams.webp" alt="Divvietīga istaba ar iebūvētu skapi sociālās aprūpes centrā „Dižieres”" width="1600" height="1200" loading="lazy" decoding="async" data-i18n-alt="galleryRoom">
+          </figure>
+          <figure class="gallery-item">
+            <img src="Photos/web/izzinosa-nodarbiba.webp" alt="Seniore spēlē mēles bungas izzinošā nodarbībā centrā „Dižieres”" width="1080" height="1134" loading="lazy" decoding="async" data-i18n-alt="galleryLesson">
+          </figure>
+          <figure class="gallery-item">
+            <video src="Photos/Galerija/garsigs-ediens.mp4#t=0.1" controls muted playsinline preload="metadata" aria-label="Video: garšīgs ēdiens senioriem sociālās aprūpes centrā „Dižieres”" data-i18n-aria-label="galleryFood"></video>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="content services" id="aprupe" aria-labelledby="aprupe-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" data-i18n="servicesEyebrow">Ko mēs piedāvājam</p>
           <h2 id="aprupe-title" data-i18n="services">Mūsu pakalpojumi</h2>
         </div>
-        <ul class="care-list">
-          <li data-i18n="roundTheClock">Diennakts sociālā aprūpe.</li>
-          <li data-i18n="cosyRooms">Izmitināšana mājīgās divvietīgās istabās.</li>
-          <li data-i18n="meals">Ēdināšana.</li>
-          <li data-i18n="healthcare">Veselības aprūpes organizēšana.</li>
-          <li data-i18n="rehabilitationService">Sociālā rehabilitācija.</li>
-          <li data-i18n="dailySupport">Individuāla pieeja un atbalsts ikdienā.</li>
-          <li data-i18n="leisure">Saturīga brīvā laika pavadīšana un klientu spējām pielāgotas aktivitātes.</li>
+        <ul class="service-list">
+            <li class="service-item">
+              <span class="service-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+              <p data-i18n="roundTheClock">Diennakts sociālā aprūpe.</p>
+            </li>
+            <li class="service-item">
+              <span class="service-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V6"/><path d="M3 15h18v4"/><path d="M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="1.8"/></svg></span>
+              <p data-i18n="cosyRooms">Izmitināšana mājīgās divvietīgās istabās.</p>
+            </li>
+            <li class="service-item">
+              <span class="service-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a2 2 0 0 0 4 0V3"/><path d="M8 3v18"/><path d="M18 21V3c-2.2 1.2-3.5 4-3.5 8H18"/></svg></span>
+              <p data-i18n="meals">Ēdināšana.</p>
+            </li>
+            <li class="service-item">
+              <span class="service-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8v8M8 12h8"/></svg></span>
+              <p data-i18n="healthcare">Veselības aprūpes organizēšana.</p>
+            </li>
+            <li class="service-item">
+              <span class="service-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12C12 8 9.5 5.5 5 5.5 5 9.5 7.5 12 12 12z"/><path d="M12 14.5c0-3.4 2.2-5.5 7-5.5 0 3.4-2.2 5.5-7 5.5z"/></svg></span>
+              <p data-i18n="rehabilitationService">Sociālā rehabilitācija.</p>
+            </li>
+            <li class="service-item">
+              <span class="service-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20.5a7 7 0 0 1 14 0"/></svg></span>
+              <p data-i18n="dailySupport">Individuāla pieeja un atbalsts ikdienā.</p>
+            </li>
+            <li class="service-item">
+              <span class="service-icon"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span>
+              <p data-i18n="leisure">Saturīga brīvā laika pavadīšana un klientu spējām pielāgotas aktivitātes.</p>
+            </li>
         </ul>
+        <a class="btn btn-secondary services-cta" href="#cenas" data-i18n="servicesCta">Skatīt cenas</a>
       </div>
     </section>
 
     <section class="content soft-section" id="cenas" aria-labelledby="cenas-title">
       <div class="container">
         <div class="section-header">
+          <p class="eyebrow" data-i18n="pricesEyebrow">Pakalpojumu maksa</p>
           <h2 id="cenas-title" data-i18n="prices">Mūsu pakalpojumu cenas</h2>
           <p class="lead" data-i18n="priceBasis">Cenas norādītas par diennakti vienai personai.</p>
         </div>
@@ -177,7 +263,7 @@
             <ul>
               <li data-i18n="twinRoom">Izmitināšana divvietīgā istabā.</li>
               <li data-i18n="meals">Ēdināšana.</li>
-              <li data-i18n="noPersonalCare">Pakalpojums neietver individuālu aprūpi.</li>
+              <li data-i18n="noPersonalCare">Pakalpojums neietver individuālu sociālo aprūpi.</li>
             </ul>
           </article>
           <article class="price">
@@ -190,7 +276,7 @@
               <li data-i18n="housekeeping">Gultasveļa, higiēnas nodrošināšana, veļas mazgāšana un telpu uzkopšana.</li>
               <li data-i18n="medicationSupport">Veselības aprūpes organizēšana, atbalsts ārsta nozīmēto medikamentu lietošanā.</li>
               <li data-i18n="adaptedActivities">Sociālā rehabilitācija un individuālajām spējām pielāgotas aktivitātes.</li>
-              <li data-i18n="medicationAllowance">Medikamentiem un inkontinences līdzekļiem cenā iekļauti50,00 € kalendārajā mēnesī (par papildus izdevumiem tiek izrakstīts rēķins nākamā mēneša pirmajā datumā ).</li>
+              <li data-i18n="medicationAllowance">Medikamentiem un inkontinences līdzekļiem cenā iekļauti 50,00 € kalendārajā mēnesī (par papildus izdevumiem tiek izrakstīts rēķins nākamā mēneša pirmajā datumā).</li>
             </ul>
           </article>
           <article class="price">
@@ -198,7 +284,7 @@
             <p data-i18n="levelFourDescription">Piemērots personām ar ļoti izteiktiem funkcionāliem ierobežojumiem, kurām nepieciešama pilna palīdzība pašaprūpē.</p>
             <ul>
               <li data-i18n="enhancedCareDescription">Ietver III līmeņa pakalpojumus, kā arī pastiprinātu palīdzību ķermeņa kopšanā, ēšanā, pozicionēšanā un pārvietošanā, inkontinences aprūpi, izgulējumu profilaksi un klienta stāvokļa novērošanu atbilstoši individuālajām vajadzībām.</li>
-              <li data-i18n="medicationAllowance">Medikamentiem un inkontinences līdzekļiem cenā iekļauti50,00 € kalendārajā mēnesī (par papildus izdevumiem tiek izrakstīts rēķins nākamā mēneša pirmajā datumā ).</li>
+              <li data-i18n="medicationAllowance">Medikamentiem un inkontinences līdzekļiem cenā iekļauti 50,00 € kalendārajā mēnesī (par papildus izdevumiem tiek izrakstīts rēķins nākamā mēneša pirmajā datumā).</li>
             </ul>
           </article>
         </div>
@@ -208,6 +294,7 @@
     <section class="content" id="papildu-pakalpojumi" aria-labelledby="papildu-title">
       <div class="container">
         <div class="section-header">
+          <p class="eyebrow" data-i18n="additionalEyebrow">Īslaicīgi un individuāli</p>
           <h2 id="papildu-title" data-i18n="additionalServices">Papildu pakalpojumi un apraksts</h2>
         </div>
         <article class="price">
@@ -221,6 +308,7 @@
     <section class="content soft-section" id="salidzinajums" aria-labelledby="salidzinajums-title">
       <div class="container">
         <div class="section-header">
+          <p class="eyebrow" data-i18n="comparisonEyebrow">Izvēlieties piemērotāko</p>
           <h2 id="salidzinajums-title" data-i18n="comparison">Pakalpojumu salīdzinājums</h2>
         </div>
         <div class="table-wrap" role="region" aria-labelledby="salidzinajums-title" tabindex="0">
@@ -241,26 +329,17 @@
       </div>
     </section>
 
-    <section class="content" id="vietu-rezervacija" aria-labelledby="rezervacija-title">
-      <div class="container">
-        <div class="reservation-card">
-          <p class="eyebrow" data-i18n="siteName">Sociālās aprūpes centrs „Dižieres”</p>
-          <p class="reservation-intro" data-i18n="reservationIntro">Mēs paplašināmies!</p>
-          <h2 id="rezervacija-title" data-i18n="reservationTitle">18 jaunas vietas</h2>
-          <p data-i18n="reservationAvailability">Jau drīzumā mūsu ģimenei varēs pievienoties vēl 18 jauni klienti.</p>
-          <p data-i18n="reservationInvitation">Parūpējieties par sava tuvinieka nākotni savlaicīgi!</p>
-          <a class="btn" href="#kontaktforma" data-reservation data-i18n="reservationAction">Piesakieties vietas rezervācijai</a>
-          <p class="reservation-note" data-i18n="reservationNote">Profesionāla aprūpe. Ģimeniska vide. Cieņpilna ikdiena.</p>
-        </div>
-      </div>
-    </section>
-
     <section class="content" id="kontaktforma" aria-labelledby="kontaktforma-title">
       <div class="container">
         <div class="section-header">
+          <p class="eyebrow" data-i18n="contactFormEyebrow">Kontaktforma</p>
           <h2 id="kontaktforma-title" data-i18n="contactFormTitle">Uzrakstiet mums</h2>
         </div>
-        <form class="form-card" id="contact-form" action="mailto:info@dizieres.lv" method="post" enctype="text/plain" aria-labelledby="kontaktforma-title">
+        <form class="form-card" id="contact-form" action="https://api.web3forms.com/submit" method="POST" aria-labelledby="kontaktforma-title">
+          <input type="hidden" name="access_key" value="YOUR-WEB3FORMS-ACCESS-KEY">
+          <input type="hidden" name="subject" value="Jauna ziņa no dizieres.lv">
+          <input type="hidden" name="from_name" value="dizieres.lv">
+          <input type="checkbox" name="botcheck" class="form-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="form-grid">
             <div class="form-pair">
               <div class="field">
@@ -312,33 +391,56 @@
               <textarea id="contact-message" name="message" rows="3" required maxlength="1200"></textarea>
             </div>
           </div>
-          <p class="hint" id="contact-email-hint" data-i18n="contactEmailHint">Pēc lietotnes atvēršanas nosūtiet sagatavoto ziņu no sava e-pasta.</p>
-          <button class="btn" type="submit" aria-describedby="contact-email-hint">
-            <span data-i18n="contactOpenEmail">Sagatavot e-pastu</span>
-            <span aria-hidden="true">↗</span>
+          <button class="btn" type="submit">
+            <span data-i18n="contactSend">Nosūtīt</span>
           </button>
+          <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
 
-    <section class="content soft-section" id="kontakti" aria-labelledby="kontakti-title">
-      <div class="container">
-        <div class="section-header">
-          <h2 id="kontakti-title" data-i18n="contact">Sazinieties ar mums!</h2>
-        </div>
-        <ul class="contact-list">
-          <li><span><a href="tel:+37120712333">+371 20712333</a> | <a href="tel:+37120684222">+371 20684222</a></span></li>
-          <li><span><a href="mailto:info@dizieres.lv">info@dizieres.lv</a> | <a href="https://www.dizieres.lv">www.dizieres.lv</a></span></li>
-          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=57.325646%2C22.259612" target="_blank" rel="noopener noreferrer" data-i18n="address">Stikli, Puzes pagasts, Ventspils novads, LV-3613</a></li>
-        </ul>
-      </div>
-    </section>
   </main>
-  <footer>
-    <div class="container footer-content">
-      <a href="#sakums" data-i18n="siteName">Sociālās aprūpes centrs „Dižieres”</a>
+  <footer aria-labelledby="footer-title">
+    <div class="container footer-grid">
+      <p class="footer-name" id="footer-title" data-i18n="siteName">Sociālās aprūpes centrs „Dižieres”</p>
+      <address class="footer-contacts">
+        <div>
+          <h2 class="footer-heading" data-i18n="footerAddress">Adrese</h2>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=57.325646%2C22.259612" target="_blank" rel="noopener noreferrer"><span data-i18n="addressLine1">Stikli, Puzes pagasts,</span><br><span data-i18n="addressLine2">Ventspils novads, LV-3613</span></a>
+        </div>
+        <div>
+          <h2 class="footer-heading" data-i18n="footerPhone">Tālrunis</h2>
+          <a href="tel:+37120712333">+371 20712333</a>
+          <a href="tel:+37120684222">+371 20684222</a>
+        </div>
+        <div>
+          <h2 class="footer-heading" data-i18n="footerEmail">E-pasts</h2>
+          <a href="mailto:info@dizieres.lv">info@dizieres.lv</a>
+        </div>
+      </address>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 <span data-i18n="siteName">Sociālās aprūpes centrs „Dižieres”</span></p>
+      <p data-i18n="developedBy">Mājaslapu izstrādājs - Digital Flow</p>
     </div>
   </footer>
+  <dialog class="promo" id="reservation-promo" aria-labelledby="rezervacija-title">
+    <button class="promo-close" type="button" aria-label="Aizvērt" data-i18n-aria-label="promoClose" data-promo-close>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="reservation-card">
+      <p class="eyebrow" data-i18n="siteName">Sociālās aprūpes centrs „Dižieres”</p>
+      <p class="reservation-intro" data-i18n="reservationIntro">Mēs paplašināmies!</p>
+      <h2 id="rezervacija-title" data-i18n="reservationTitle">18 jaunas vietas</h2>
+      <p data-i18n="reservationAvailability">Jau drīzumā mūsu ģimenei varēs pievienoties vēl 18 jauni klienti.</p>
+      <p data-i18n="reservationInvitation">Parūpējieties par sava tuvinieka nākotni savlaicīgi!</p>
+      <div class="promo-actions">
+        <button class="btn btn-secondary" type="button" data-promo-close data-i18n="promoClose">Aizvērt</button>
+        <a class="btn" href="#kontaktforma" data-reservation data-i18n="reservationAction">Piesakieties vietas rezervācijai</a>
+      </div>
+      <p class="reservation-note" data-i18n="reservationNote">Profesionāla aprūpe. Ģimeniska vide. Cieņpilna ikdiena.</p>
+    </div>
+  </dialog>
   <script src="translations.js" defer></script>
   <script src="script.js" defer></script>
 </body>

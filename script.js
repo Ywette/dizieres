@@ -2,18 +2,20 @@ document.documentElement.classList.add('js');
 
 var menuToggle = document.querySelector('.menu-toggle');
 var siteHeader = document.querySelector('header');
-var languageSelect = document.querySelector('#site-language');
+var siteTopbar = document.querySelector('.topbar');
+var languagePicker = document.querySelector('.language-picker');
 var siteLanguage = 'lv';
 var languageStorageKey = 'dizieres-language';
 
 if (siteHeader && 'ResizeObserver' in window) {
   function updateHeaderHeight() {
-    var height = siteHeader.getBoundingClientRect().height;
+    var height = siteHeader.getBoundingClientRect().height + (siteTopbar ? siteTopbar.getBoundingClientRect().height : 0);
     document.documentElement.style.setProperty('--header-height', height + 'px');
   }
   updateHeaderHeight();
   var headerObserver = new ResizeObserver(updateHeaderHeight);
   headerObserver.observe(siteHeader);
+  if (siteTopbar) headerObserver.observe(siteTopbar);
 }
 
 function updateMenuLabel() {
@@ -24,8 +26,10 @@ function updateMenuLabel() {
   menuToggle.setAttribute('aria-label', label);
 }
 
-if (languageSelect && typeof siteTranslations !== 'undefined') {
-  var languagePicker = languageSelect.closest('.language-picker');
+if (languagePicker && typeof siteTranslations !== 'undefined') {
+  var languageButton = languagePicker.querySelector('.language-face');
+  var languageMenu = languagePicker.querySelector('.language-menu');
+  var languageFlag = languageButton.querySelector('.language-flag');
   var languageCode = languagePicker.querySelector('.language-code');
   var languageCodes = { lv: 'LV', ru: 'RU', en: 'ENG' };
   var translatedContent = [];
@@ -45,7 +49,10 @@ if (languageSelect && typeof siteTranslations !== 'undefined') {
     var copy = Object.hasOwn(siteTranslations, language) ? siteTranslations[language] : null;
     siteLanguage = copy ? language : 'lv';
     document.documentElement.lang = siteLanguage;
-    languageSelect.value = siteLanguage;
+    languageFlag.dataset.flag = siteLanguage;
+    languageMenu.querySelectorAll('[data-lang]').forEach(function (option) {
+      option.setAttribute('aria-current', option.dataset.lang === siteLanguage ? 'true' : 'false');
+    });
     languagePicker.dataset.language = siteLanguage;
     languageCode.textContent = languageCodes[siteLanguage];
     translatedContent.forEach(function (item) {
@@ -60,79 +67,31 @@ if (languageSelect && typeof siteTranslations !== 'undefined') {
   try { savedLanguage = window.localStorage.getItem(languageStorageKey); } catch {}
   setLanguage(savedLanguage);
   languagePicker.hidden = false;
-  languageSelect.addEventListener('change', function () {
-    setLanguage(languageSelect.value);
+  function setLanguageMenu(open) {
+    languageMenu.hidden = !open;
+    languageButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  languageButton.addEventListener('click', function () {
+    setLanguageMenu(languageMenu.hidden);
+    if (!languageMenu.hidden) languageMenu.querySelector('[aria-current="true"]').focus();
+  });
+  languageMenu.addEventListener('click', function (event) {
+    var option = event.target.closest('[data-lang]');
+    if (!option) return;
+    setLanguage(option.dataset.lang);
     try { window.localStorage.setItem(languageStorageKey, siteLanguage); } catch {}
+    setLanguageMenu(false);
+    languageButton.focus();
   });
-}
-
-var aboutGallery = document.querySelector('#about-gallery');
-if (aboutGallery) {
-  var galleryPhoto = aboutGallery.querySelector('img');
-  var galleryControls = aboutGallery.querySelector('.gallery-controls');
-  var galleryPlayback = aboutGallery.querySelector('.gallery-playback');
-  var galleryCount = aboutGallery.querySelector('.gallery-count');
-  var galleryTotal = 6;
-  var galleryIndex = 0;
-  var galleryRequest = 0;
-  var galleryMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var galleryPaused = galleryMotion.matches;
-  var galleryFade;
-  var galleryVisible = false;
-
-  function updateGalleryControls() {
-    galleryPlayback.setAttribute('aria-pressed', String(galleryPaused));
-    galleryPlayback.firstElementChild.textContent = galleryPaused ? '▶' : '❚❚';
-    galleryCount.textContent = (galleryIndex + 1) + ' / ' + galleryTotal;
-  }
-
-  function changeGalleryPhoto(direction) {
-    var nextIndex = (galleryIndex + direction + galleryTotal) % galleryTotal;
-    var request = ++galleryRequest;
-    var nextPhoto = new Image();
-    nextPhoto.onload = function () {
-      if (request !== galleryRequest) return;
-      if (galleryFade) galleryFade.cancel();
-      function showPhoto() {
-        galleryPhoto.src = nextPhoto.src;
-        galleryIndex = nextIndex;
-        updateGalleryControls();
-      }
-      if (galleryMotion.matches || !galleryPhoto.animate) {
-        showPhoto();
-        return;
-      }
-      galleryFade = galleryPhoto.animate([{ opacity: 1 }, { opacity: 0 }], 500);
-      galleryFade.onfinish = function () {
-        if (request !== galleryRequest) return;
-        showPhoto();
-        galleryFade = galleryPhoto.animate([{ opacity: 0 }, { opacity: 1 }], 500);
-      };
-    };
-    nextPhoto.src = 'Photos/Par_mums_' + (nextIndex + 1) + '.jpeg';
-  }
-
-  galleryPlayback.addEventListener('click', function () {
-    galleryPaused = !galleryPaused;
-    updateGalleryControls();
+  document.addEventListener('click', function (event) {
+    if (!languagePicker.contains(event.target)) setLanguageMenu(false);
   });
-  aboutGallery.querySelector('.gallery-prev').addEventListener('click', function () { changeGalleryPhoto(-1); });
-  aboutGallery.querySelector('.gallery-next').addEventListener('click', function () { changeGalleryPhoto(1); });
-  if ('IntersectionObserver' in window) {
-    var galleryObserver = new IntersectionObserver(function (entries) {
-      galleryVisible = entries[0].isIntersecting;
-    });
-    galleryObserver.observe(galleryPhoto);
-  } else {
-    galleryVisible = true;
-  }
-  window.setInterval(function () {
-    if (galleryVisible && !document.hidden && !galleryPaused && !aboutGallery.matches(':hover, :focus-within')) {
-      changeGalleryPhoto(1);
+  languagePicker.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !languageMenu.hidden) {
+      setLanguageMenu(false);
+      languageButton.focus();
     }
-  }, 6000);
-  updateGalleryControls();
-  galleryControls.hidden = false;
+  });
 }
 
 var contactForm = document.querySelector('#contact-form');
@@ -164,19 +123,56 @@ if (contactForm) {
     });
   });
 
+  var contactStatus = document.querySelector('#contact-status');
+  var contactMessages = {
+    contactSending: 'Sūta…',
+    contactSent: 'Paldies! Jūsu ziņa ir nosūtīta. Sazināsimies ar jums tuvākajā laikā.',
+    contactFailed: 'Neizdevās nosūtīt ziņu. Lūdzu, mēģiniet vēlreiz vai zvaniet +371 20712333.'
+  };
+  function contactText(key) {
+    var copy = siteLanguage !== 'lv' && typeof siteTranslations !== 'undefined' ? siteTranslations[siteLanguage] : null;
+    return copy && copy[key] ? copy[key] : contactMessages[key];
+  }
+  function showContactStatus(key, state) {
+    contactStatus.textContent = contactText(key);
+    contactStatus.className = 'form-status' + (state ? ' ' + state : '');
+  }
+
   contactForm.addEventListener('submit', function (event) {
     event.preventDefault();
-    var labels = contactForm.querySelectorAll('label');
-    var body = Array.from(labels, function (label) {
+    var submitButton = contactForm.querySelector('[type="submit"]');
+    var payload = {};
+    contactForm.querySelectorAll('input[type="hidden"]').forEach(function (field) {
+      payload[field.name] = field.value;
+    });
+    payload.botcheck = contactForm.querySelector('[name="botcheck"]').checked;
+    contactForm.querySelectorAll('label').forEach(function (label) {
       var field = label.control;
-      if (field.matches(':disabled') || !field.value.trim()) return '';
-      var value = field.tagName === 'SELECT' ? field.selectedOptions[0].textContent : field.value.trim();
-      return label.textContent + ': ' + value;
-    }).filter(Boolean).join('\r\n\r\n');
-    var subject = document.querySelector('#kontaktforma-title').textContent;
-    window.location.href = contactForm.getAttribute('action') +
-      '?subject=' + encodeURIComponent(subject) +
-      '&body=' + encodeURIComponent(body.replace(/\r?\n/g, '\r\n'));
+      if (!field || field.matches(':disabled') || !field.value.trim()) return;
+      payload[label.textContent.trim()] = field.tagName === 'SELECT' ? field.selectedOptions[0].textContent : field.value.trim();
+    });
+    payload.email = contactForm.querySelector('#contact-email').value.trim();
+    payload.name = contactForm.querySelector('#contact-name').value.trim();
+
+    submitButton.disabled = true;
+    showContactStatus('contactSending');
+    fetch(contactForm.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (response) {
+      return response.json().then(function (result) {
+        if (!response.ok || !result.success) throw new Error(result.message || 'Send failed');
+      });
+    }).then(function () {
+      contactForm.reset();
+      updateResidentFields();
+      showContactStatus('contactSent', 'ok');
+    }).catch(function () {
+      showContactStatus('contactFailed', 'err');
+    }).finally(function () {
+      submitButton.disabled = false;
+    });
   });
 }
 
@@ -220,4 +216,28 @@ if ('IntersectionObserver' in window && navSections.length) {
     });
   }, { rootMargin: '-45% 0px -45% 0px' });
   navSections.forEach(function (section) { navObserver.observe(section); });
+}
+
+var reservationPromo = document.querySelector('#reservation-promo');
+if (reservationPromo && typeof reservationPromo.showModal === 'function') {
+  var promoStorageKey = 'dizieres-promo-seen';
+  var promoSeen = false;
+  try { promoSeen = window.sessionStorage.getItem(promoStorageKey) === '1'; } catch (error) {}
+  function closePromo() {
+    if (reservationPromo.open) reservationPromo.close();
+  }
+  reservationPromo.addEventListener('close', function () {
+    try { window.sessionStorage.setItem(promoStorageKey, '1'); } catch (error) {}
+  });
+  reservationPromo.querySelectorAll('[data-promo-close], [data-reservation]').forEach(function (control) {
+    control.addEventListener('click', closePromo);
+  });
+  reservationPromo.addEventListener('click', function (event) {
+    if (event.target === reservationPromo) closePromo();
+  });
+  if (!promoSeen) {
+    window.setTimeout(function () {
+      if (!document.querySelector('dialog[open]')) reservationPromo.showModal();
+    }, 1500);
+  }
 }
