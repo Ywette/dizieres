@@ -145,14 +145,31 @@ if (contactForm) {
     contactForm.querySelectorAll('input[type="hidden"]').forEach(function (field) {
       payload[field.name] = field.value;
     });
-    payload.botcheck = contactForm.querySelector('[name="botcheck"]').checked;
+    if (contactForm.querySelector('[name="botcheck"]').checked) return;
+    function latvianText(element) {
+      var items = typeof translatedContent !== 'undefined' ? translatedContent : [];
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].element === element && !items[i].attribute) return items[i].latvian.trim();
+      }
+      return element.textContent.trim();
+    }
+    var lines = [];
+    var messageText = '';
+    var messageLabel = '';
     contactForm.querySelectorAll('label').forEach(function (label) {
       var field = label.control;
       if (!field || field.matches(':disabled') || !field.value.trim()) return;
-      payload[label.textContent.trim()] = field.tagName === 'SELECT' ? field.selectedOptions[0].textContent : field.value.trim();
+      var value = field.tagName === 'SELECT' ? latvianText(field.selectedOptions[0]) : field.value.trim();
+      if (field.id === 'contact-message') {
+        messageLabel = latvianText(label);
+        messageText = value;
+      } else {
+        lines.push(latvianText(label) + ': ' + value);
+      }
     });
-    payload.email = contactForm.querySelector('#contact-email').value.trim();
-    payload.name = contactForm.querySelector('#contact-name').value.trim();
+    if (messageText) lines.push('', messageLabel + ':', messageText);
+    payload.message = lines.join(String.fromCharCode(10));
+    payload.replyto = contactForm.querySelector('#contact-email').value.trim();
 
     submitButton.disabled = true;
     showContactStatus('contactSending');
