@@ -1,7 +1,39 @@
+<!--
+  ======================================================================
+  Sociālās aprūpes centrs „Dižieres” — website
+  ======================================================================
+  FILES
+    index.html            this page (all Latvian text lives here)
+    css/style.css         design: colours, fonts, spacing, layout
+    js/script.js          behaviour: menu, language switch, popup, form
+    js/translations.js    English (en) and Russian (ru) texts
+    images/logo/          logo
+    images/photos/        photos used on the page (.webp)
+    videos/               videos used on the page
+    originals/            original photos, NOT used by the page (backup)
+
+  HOW TEXT AND TRANSLATIONS WORK
+    Elements with data-i18n="someKey" are translated. The Latvian text is
+    written here; the EN and RU texts are in js/translations.js under the
+    same key. When you change a text, change it in all three languages.
+      data-i18n="key"             -> translates the visible text
+      data-i18n-alt="key"         -> translates an image description (alt)
+      data-i18n-aria-label="key"  -> translates a screen-reader label
+      data-i18n-placeholder="key" -> translates a form field hint
+    A new element without data-i18n stays Latvian in every language.
+
+  ADDING / REMOVING CONTENT
+    Each section below is marked with START / END comments.
+    Copy or delete a whole item block (e.g. one <li> or <figure>).
+    After changing css/ or js/ files, raise the ?v= number (e.g. ?v=4 -> ?v=5) at the
+    <link> and <script> tags so visitors get the new version.
+  ======================================================================
+-->
 <!doctype html>
 <html lang="lv">
 
 <head>
+  <!-- ===== PAGE SETTINGS & SEARCH ENGINE INFO (not visible on page) ===== -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f4ea">
@@ -13,10 +45,14 @@
   <meta property="og:locale" content="lv_LV" data-i18n-content="locale">
   <meta property="og:type" content="website">
   <title data-i18n="siteName">SAC „Dižieres”</title>
+  <!-- Browser tab icon -->
   <link rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f6f3ea'/%3E%3Ccircle cx='16' cy='11' r='5' fill='%232f6a3c'/%3E%3Ccircle cx='10' cy='18' r='4.2' fill='%235d8f4a'/%3E%3Ccircle cx='22' cy='18' r='4.2' fill='%237eaa62'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=2">
+  <!-- Design file. Raise ?v= number after editing css/style.css -->
+  <link rel="stylesheet" href="css/style.css?v=4">
   <script>document.documentElement.classList.add('js')</script>
+  <!-- Business info for Google (name, phones, address, map location).
+       Update here too if phone, email or address changes. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -42,15 +78,20 @@
 </head>
 
 <body>
+  <!-- Hidden "skip to content" link for keyboard users -->
   <a class="skip" href="#sakums" data-i18n="skip">Pāriet uz saturu</a>
+  <!-- ================= TOP BAR START: phones + social media =================
+       Phone numbers are also in: header (mobile), footer and Google info in <head>. -->
   <div class="topbar">
     <div class="container topbar-inner">
       <p class="topbar-phones">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg>
         <a href="tel:+37120684222">+371 20684222</a>
         <span class="topbar-sep" aria-hidden="true">|</span>
         <a class="topbar-phone-2" href="tel:+37120712333">+371 20712333</a>
       </p>
+      <!-- Social media links: copy or delete one <li> block to add/remove a network -->
       <ul class="social" aria-label="Sociālie tīkli" data-i18n-aria-label="social">
         <li>
           <a href="https://www.facebook.com/profile.php?id=61590666352729" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
@@ -70,43 +111,57 @@
       </ul>
     </div>
   </div>
+  <!-- ================= TOP BAR END ================= -->
+
+  <!-- ================= HEADER START: logo, phones (mobile), language, menu ================= -->
   <header>
     <div class="container header-inner">
       <a class="brand" href="#sakums" aria-label="Sociālās aprūpes centrs „Dižieres”" data-i18n-aria-label="siteName">
-        <img class="brand-logo" src="Photos/dizieres-logo.svg" alt="" width="1002" height="719">
+        <img class="brand-logo" src="images/logo/dizieres-logo.svg" alt="" width="1002" height="719">
       </a>
+
+      <!-- Phone numbers shown in the header on mobile only -->
       <p class="header-phones">
         <a href="tel:+37120684222" aria-label="+371 20684222"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg>20684222</a>
         <a href="tel:+37120712333" aria-label="+371 20712333"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg>20712333</a>
       </p>
       <div class="header-tools">
+
+        <!-- Language picker (flags only). Texts come from js/translations.js -->
         <div class="language-picker" data-language="lv" hidden>
           <button type="button" class="language-face" aria-haspopup="true" aria-expanded="false" aria-controls="language-menu" aria-label="Valoda" data-i18n-aria-label="language">
             <span class="language-flag" data-flag="lv" aria-hidden="true"></span>
-            <span class="language-code">LV</span>
           </button>
           <ul class="language-menu" id="language-menu" hidden>
-            <li><button type="button" data-lang="lv" lang="lv" aria-label="Latviešu"><span class="language-flag" data-flag="lv" aria-hidden="true"></span>LV</button></li>
-            <li><button type="button" data-lang="ru" lang="ru" aria-label="Русский"><span class="language-flag" data-flag="ru" aria-hidden="true"></span>RU</button></li>
-            <li><button type="button" data-lang="en" lang="en" aria-label="English"><span class="language-flag" data-flag="en" aria-hidden="true"></span>ENG</button></li>
+            <li><button type="button" data-lang="lv" lang="lv" aria-label="Latviešu"><span class="language-flag" data-flag="lv" aria-hidden="true"></span></button></li>
+            <li><button type="button" data-lang="ru" lang="ru" aria-label="Русский"><span class="language-flag" data-flag="ru" aria-hidden="true"></span></button></li>
+            <li><button type="button" data-lang="en" lang="en" aria-label="English"><span class="language-flag" data-flag="en" aria-hidden="true"></span></button></li>
           </ul>
         </div>
+
+        <!-- Mobile menu button (☰) -->
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="galvena-izvelne" aria-label="Atvērt izvēlni" data-i18n-aria-label="openMenu">
           <span class="menu-bars" aria-hidden="true"></span>
         </button>
       </div>
       <div class="header-end">
+        
+        <!-- Main menu. Each link points to a section id, e.g. href="#cenas" -> id="cenas".
+             To add a menu item: copy one <a> line and change href, data-i18n key and text. -->
         <nav id="galvena-izvelne" aria-label="Galvenā izvēlne" data-i18n-aria-label="mainNav">
           <a href="#par-mums" data-i18n="about">Par mums</a>
           <a href="#aprupe" data-i18n="navServices">Pakalpojumi</a>
           <a href="#cenas" data-i18n="navPrices">Pakalpojumu cenas</a>
+          <!-- "Brīvas vietas" button: always visible, opens the contact form with "Rezervēt vietu" selected -->
           <a class="btn reservation-nav" href="#kontaktforma" data-reservation data-i18n="navNewPlaces">Brīvas vietas</a>
         </nav>
       </div>
     </div>
   </header>
 
+  <!-- ================= HEADER END ================= -->
   <main id="sakums">
+    <!-- ================= HERO START: title, tagline, buttons, main photo ================= -->
     <div class="container hero">
       <div class="hero-grid">
         <div class="hero-copy">
@@ -117,10 +172,13 @@
             <a class="btn btn-secondary" href="#cenas" data-i18n="prices">Mūsu pakalpojumu cenas</a>
           </div>
         </div>
+        <!-- Main photo. To replace: put a new .webp in images/photos/ and change src (and width/height) -->
         <figure class="photo-slot hero-photo">
-          <img src="Photos/web/dizieres-home.webp" alt="Sociālās aprūpes centra „Dižieres” ēka zaļumos Puzes pagastā, Ventspils novadā" width="1448" height="1086" fetchpriority="high" data-i18n-alt="heroPhotoAlt">
+          <img src="images/photos/dizieres-home.webp" alt="Sociālās aprūpes centra „Dižieres” ēka zaļumos Puzes pagastā, Ventspils novadā" width="1448" height="1086" fetchpriority="high" data-i18n-alt="heroPhotoAlt">
         </figure>
       </div>
+      <!-- ================= VALUES START: "Mūsu vērtības" cards =================
+           One card = one <li class="value-card"> block (icon + title). Copy or delete a whole block. -->
       <section class="values" aria-labelledby="vertibas-title">
         <div class="section-header values-heading">
           <p class="eyebrow" data-i18n="valuesEyebrow">Kāpēc „Dižieres”</p>
@@ -141,8 +199,12 @@
           </li>
         </ul>
       </section>
+      <!-- ================= VALUES END ================= -->
     </div>
+    <!-- ================= HERO END ================= -->
 
+    <!-- ================= ABOUT US START: "Par mums" (menu: Par mums) =================
+         One paragraph = one <p>. New paragraphs need a new data-i18n key in js/translations.js. -->
     <section class="content soft-section" id="par-mums" aria-labelledby="par-mums-title">
       <div class="container">
         <div class="section-header">
@@ -158,13 +220,22 @@
             <p data-i18n="wellbeing">Mēs rūpējamies ne tikai par klientu ikdienas vajadzībām, bet arī par viņu emocionālo labsajūtu, socializēšanās iespējām un dzīves kvalitāti.</p>
             <p data-i18n="welcome">Pie mums ikviens ir gaidīts, cienīts un novērtēts. Aicinām iepazīties ar mūsu centru klātienē!</p>
           </div>
+          <!-- About us photo -->
           <figure class="photo-slot about-photo">
-            <img src="Photos/web/senioru-aprupe-dizieres.webp" alt="Aprūpētāja sirsnīgi sarunājas ar seniori — senioru aprūpe sociālās aprūpes centrā „Dižieres”" width="1086" height="1448" loading="lazy" decoding="async" data-i18n-alt="aboutPhotoAlt">
+            <img src="images/photos/senioru-aprupe-dizieres.webp" alt="Aprūpētāja sirsnīgi sarunājas ar seniori — senioru aprūpe sociālās aprūpes centrā „Dižieres”" width="1086" height="1448" loading="lazy" decoding="async" data-i18n-alt="aboutPhotoAlt">
           </figure>
         </div>
       </div>
     </section>
 
+    <!-- ================= ABOUT US END ================= -->
+
+    <!-- ================= GALLERY START: photos and video =================
+         One photo = one <figure class="gallery-item"> block.
+         To add a photo: put the .webp file in images/photos/, copy a block, change src,
+         width/height (real pixel size) and alt (description for Google and blind users).
+         Add a matching key in js/translations.js for the EN/RU description, or remove
+         data-i18n-alt to keep the Latvian description in all languages. -->
     <section class="content" id="galerija" aria-labelledby="galerija-title">
       <div class="container">
         <div class="section-header">
@@ -173,42 +244,47 @@
         </div>
         <div class="gallery-grid">
           <figure class="gallery-item">
-            <img src="Photos/web/dizieres-noskana.webp" alt="Ziedošs kalanhoja augs iemītnieka istabā sociālās aprūpes centrā „Dižieres”" width="1200" height="1600" loading="lazy" decoding="async" data-i18n-alt="galleryMood">
+            <img src="images/photos/dizieres-noskana.webp" alt="Ziedošs kalanhoja augs iemītnieka istabā sociālās aprūpes centrā „Dižieres”" width="1200" height="1600" loading="lazy" decoding="async" data-i18n-alt="galleryMood">
           </figure>
           <figure class="gallery-item">
-            <img src="Photos/web/svetku-aktivitates.webp" alt="Latvijas dzimšanas dienai izkrāsotas Latvijas kartes — svētku aktivitāte senioriem centrā „Dižieres”" width="1600" height="1200" loading="lazy" decoding="async" data-i18n-alt="galleryHoliday">
+            <img src="images/photos/svetku-aktivitates.webp" alt="Latvijas dzimšanas dienai izkrāsotas Latvijas kartes — svētku aktivitāte senioriem centrā „Dižieres”" width="1600" height="1200" loading="lazy" decoding="async" data-i18n-alt="galleryHoliday">
           </figure>
           <figure class="gallery-item">
-            <img src="Photos/web/pastaiga-ektivitate.webp" alt="Iemītnieki ar aprūpētāju pastaigā pa koku aleju pie sociālās aprūpes centra „Dižieres” Puzes pagastā" width="1200" height="1600" loading="lazy" decoding="async" data-i18n-alt="galleryWalk">
+            <img src="images/photos/pastaiga-ektivitate.webp" alt="Iemītnieki ar aprūpētāju pastaigā pa koku aleju pie sociālās aprūpes centra „Dižieres” Puzes pagastā" width="1200" height="1600" loading="lazy" decoding="async" data-i18n-alt="galleryWalk">
           </figure>
           <figure class="gallery-item">
-            <img src="Photos/web/uzkodas-aktivitate-garsigi.webp" alt="Svētku galds ar mājās gatavotiem ēdieniem — ēdināšana senioriem centrā „Dižieres”" width="1600" height="1200" loading="lazy" decoding="async" data-i18n-alt="gallerySnacks">
+            <img src="images/photos/uzkodas-aktivitate-garsigi.webp" alt="Svētku galds ar mājās gatavotiem ēdieniem — ēdināšana senioriem centrā „Dižieres”" width="1600" height="1200" loading="lazy" decoding="async" data-i18n-alt="gallerySnacks">
           </figure>
           <figure class="gallery-item">
-            <img src="Photos/web/svetku-mielasts.webp" alt="Iemītnieki kopā svin Latvijas dzimšanas dienu pie svētku galda sociālās aprūpes centrā „Dižieres”" width="1200" height="1600" loading="lazy" decoding="async" data-i18n-alt="galleryFeast">
+            <img src="images/photos/svetku-mielasts.webp" alt="Iemītnieki kopā svin Latvijas dzimšanas dienu pie svētku galda sociālās aprūpes centrā „Dižieres”" width="1200" height="1600" loading="lazy" decoding="async" data-i18n-alt="galleryFeast">
           </figure>
           <figure class="gallery-item">
-            <img src="Photos/web/dizieres_eka.webp" alt="Sociālās aprūpes centra „Dižieres” ēka un sēta Puzes pagastā, Ventspils novadā" width="621" height="350" loading="lazy" decoding="async" data-i18n-alt="galleryBuilding">
+            <img src="images/photos/dizieres_eka.webp" alt="Sociālās aprūpes centra „Dižieres” ēka un sēta Puzes pagastā, Ventspils novadā" width="621" height="350" loading="lazy" decoding="async" data-i18n-alt="galleryBuilding">
           </figure>
           <figure class="gallery-item">
-            <img src="Photos/web/socialais-aprupes-nams-dizieres.webp" alt="Mājīga divvietīga istaba sociālās aprūpes centrā „Dižieres”" width="1200" height="1600" loading="lazy" decoding="async" data-i18n-alt="galleryHouse">
+            <img src="images/photos/socialais-aprupes-nams-dizieres.webp" alt="Mājīga divvietīga istaba sociālās aprūpes centrā „Dižieres”" width="1200" height="1600" loading="lazy" decoding="async" data-i18n-alt="galleryHouse">
           </figure>
           <figure class="gallery-item">
-            <img src="Photos/web/dizieres-home.webp" alt="Sociālās aprūpes centra „Dižieres” ēka zaļumos Puzes pagastā, Ventspils novadā" width="1448" height="1086" loading="lazy" decoding="async" data-i18n-alt="heroPhotoAlt">
+            <img src="images/photos/dizieres-home.webp" alt="Sociālās aprūpes centra „Dižieres” ēka zaļumos Puzes pagastā, Ventspils novadā" width="1448" height="1086" loading="lazy" decoding="async" data-i18n-alt="heroPhotoAlt">
           </figure>
           <figure class="gallery-item">
-            <img src="Photos/web/istabina-dizieres-socialais-aprupes-nams.webp" alt="Divvietīga istaba ar iebūvētu skapi sociālās aprūpes centrā „Dižieres”" width="1600" height="1200" loading="lazy" decoding="async" data-i18n-alt="galleryRoom">
+            <img src="images/photos/istabina-dizieres-socialais-aprupes-nams.webp" alt="Divvietīga istaba ar iebūvētu skapi sociālās aprūpes centrā „Dižieres”" width="1600" height="1200" loading="lazy" decoding="async" data-i18n-alt="galleryRoom">
           </figure>
           <figure class="gallery-item">
-            <img src="Photos/web/izzinosa-nodarbiba.webp" alt="Seniore spēlē mēles bungas izzinošā nodarbībā centrā „Dižieres”" width="1080" height="1134" loading="lazy" decoding="async" data-i18n-alt="galleryLesson">
+            <img src="images/photos/izzinosa-nodarbiba.webp" alt="Seniore spēlē mēles bungas izzinošā nodarbībā centrā „Dižieres”" width="1080" height="1134" loading="lazy" decoding="async" data-i18n-alt="galleryLesson">
           </figure>
+          <!-- Video: put .mp4 file in videos/ and change src -->
           <figure class="gallery-item">
-            <video src="Photos/Galerija/garsigs-ediens.mp4#t=0.1" controls muted playsinline preload="metadata" aria-label="Video: garšīgs ēdiens senioriem sociālās aprūpes centrā „Dižieres”" data-i18n-aria-label="galleryFood"></video>
+            <video src="videos/garsigs-ediens.mp4#t=0.1" controls muted playsinline preload="metadata" aria-label="Video: garšīgs ēdiens senioriem sociālās aprūpes centrā „Dižieres”" data-i18n-aria-label="galleryFood"></video>
           </figure>
         </div>
       </div>
     </section>
 
+    <!-- ================= GALLERY END ================= -->
+
+    <!-- ================= SERVICES START: "Mūsu pakalpojumi" (menu: Pakalpojumi) =================
+         One service = one <li class="service-item"> block (icon + text). -->
     <section class="content services" id="aprupe" aria-labelledby="aprupe-title">
       <div class="container">
         <div class="section-header">
@@ -245,10 +321,16 @@
               <p data-i18n="leisure">Saturīga brīvā laika pavadīšana un klientu spējām pielāgotas aktivitātes.</p>
             </li>
         </ul>
+        <!-- Button that scrolls to prices -->
         <a class="btn btn-secondary services-cta" href="#cenas" data-i18n="servicesCta">Skatīt cenas</a>
       </div>
     </section>
 
+    <!-- ================= SERVICES END ================= -->
+
+    <!-- ================= PRICES START: "Mūsu pakalpojumu cenas" (menu: Pakalpojumu cenas) =================
+         One price card = one <article class="price"> block: title with price, description, list.
+         When changing a price, also update the comparison table below and js/translations.js. -->
     <section class="content soft-section" id="cenas" aria-labelledby="cenas-title">
       <div class="container">
         <div class="section-header">
@@ -257,6 +339,7 @@
           <p class="lead" data-i18n="priceBasis">Cenas norādītas par diennakti vienai personai.</p>
         </div>
         <div class="price-grid">
+          <!-- Price card: Boarding house (Pansija) -->
           <article class="price">
             <h3 data-i18n="boardingPrice">Pansijas tipa izmitināšana — 30,00–36,00 €</h3>
             <p data-i18n="boardingDescription">Piemērota personām, kuras spēj patstāvīgi veikt ikdienas pašaprūpi un vēlas dzīvot mierīgā vidē.</p>
@@ -266,6 +349,7 @@
               <li data-i18n="noPersonalCare">Pakalpojums neietver individuālu sociālo aprūpi.</li>
             </ul>
           </article>
+          <!-- Price card: Care level III -->
           <article class="price">
             <h3 data-i18n="levelThreePrice">Trešais (III) aprūpes līmenis — 42,80 €</h3>
             <p data-i18n="levelThreeDescription">Piemērots personām ar izteiktiem funkcionāliem ierobežojumiem, kurām nepieciešama regulāra palīdzība ikdienā un pašaprūpē.</p>
@@ -279,6 +363,7 @@
               <li data-i18n="medicationAllowance">Medikamentiem un inkontinences līdzekļiem cenā iekļauti 50,00 € kalendārajā mēnesī (par papildus izdevumiem tiek izrakstīts rēķins nākamā mēneša pirmajā datumā).</li>
             </ul>
           </article>
+          <!-- Price card: Care level IV -->
           <article class="price">
             <h3 data-i18n="levelFourPrice">Ceturtais (IV) aprūpes līmenis — no 46,00 €</h3>
             <p data-i18n="levelFourDescription">Piemērots personām ar ļoti izteiktiem funkcionāliem ierobežojumiem, kurām nepieciešama pilna palīdzība pašaprūpē.</p>
@@ -291,6 +376,9 @@
       </div>
     </section>
 
+    <!-- ================= PRICES END ================= -->
+
+    <!-- ================= ADDITIONAL SERVICES START: short stay ================= -->
     <section class="content" id="papildu-pakalpojumi" aria-labelledby="papildu-title">
       <div class="container">
         <div class="section-header">
@@ -305,6 +393,10 @@
       </div>
     </section>
 
+    <!-- ================= ADDITIONAL SERVICES END ================= -->
+
+    <!-- ================= COMPARISON TABLE START: "Pakalpojumu salīdzinājums" =================
+         One row = one <tr>. Columns: Service | Pansija | III level | IV level. -->
     <section class="content soft-section" id="salidzinajums" aria-labelledby="salidzinajums-title">
       <div class="container">
         <div class="section-header">
@@ -329,6 +421,11 @@
       </div>
     </section>
 
+    <!-- ================= COMPARISON TABLE END ================= -->
+
+    <!-- ================= CONTACT FORM START: "Uzrakstiet mums" =================
+         Messages are sent by Web3Forms (web3forms.com) to the account email.
+         Email layout is built in js/script.js. -->
     <section class="content" id="kontaktforma" aria-labelledby="kontaktforma-title">
       <div class="container">
         <div class="section-header">
@@ -336,9 +433,11 @@
           <h2 id="kontaktforma-title" data-i18n="contactFormTitle">Uzrakstiet mums</h2>
         </div>
         <form class="form-card" id="contact-form" action="https://api.web3forms.com/submit" method="POST" aria-labelledby="kontaktforma-title">
+          <!-- Web3Forms settings: access key, email subject, sender name -->
           <input type="hidden" name="access_key" value="055163e1-8206-471d-82fd-22b36bbd2317">
           <input type="hidden" name="subject" value="Jauna ziņa no dizieres.lv">
           <input type="hidden" name="from_name" value="dizieres.lv">
+          <!-- Hidden spam trap for robots. Do not remove. -->
           <input type="checkbox" name="botcheck" class="form-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="form-grid">
             <div class="form-pair">
@@ -355,6 +454,7 @@
               <label for="contact-email" data-i18n="contactEmail">E-pasta adrese</label>
               <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="vards@piemers.lv" data-i18n-placeholder="contactEmailExample" required maxlength="254">
             </div>
+            <!-- Topic dropdown. One topic = one <option> line -->
             <div class="field">
               <label for="contact-care" data-i18n="contactCareType">Par ko vēlaties interesēties?</label>
               <select id="contact-care" name="care">
@@ -368,6 +468,7 @@
                 <option value="prices-availability" data-i18n="contactPricesAvailability">Cenas un brīvās vietas</option>
               </select>
             </div>
+            <!-- Extra fields, shown only when "Rezervēt vietu" is selected -->
             <fieldset class="form-pair resident-fields" id="resident-fields" disabled hidden>
               <div class="field">
                 <label for="contact-resident" data-i18n="contactResident">Nākamā iemītnieka vārds un uzvārds</label>
@@ -394,12 +495,15 @@
           <button class="btn" type="submit">
             <span data-i18n="contactSend">Nosūtīt</span>
           </button>
+          <!-- "Sending / Sent / Error" message appears here -->
           <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
 
+    <!-- ================= CONTACT FORM END ================= -->
   </main>
+  <!-- ================= FOOTER START: name, address, phones, email ================= -->
   <footer aria-labelledby="footer-title">
     <div class="container footer-grid">
       <p class="footer-name" id="footer-title" data-i18n="siteName">Sociālās aprūpes centrs „Dižieres”</p>
@@ -419,11 +523,17 @@
         </div>
       </address>
     </div>
+    <!-- Copyright and developer line -->
     <div class="container footer-bottom">
       <p>© 2026 <span data-i18n="siteName">Sociālās aprūpes centrs „Dižieres”</span></p>
       <p data-i18n="developedBy">Mājaslapu izstrādājs - Digital Flow</p>
     </div>
   </footer>
+  <!-- ================= FOOTER END ================= -->
+
+  <!-- ================= POPUP START: "18 jaunas vietas" advertisement =================
+       Opens 1.5 seconds after the page loads, once per browser visit.
+       Timing is set in js/script.js. To turn the popup off, delete this whole block. -->
   <dialog class="promo" id="reservation-promo" aria-labelledby="rezervacija-title">
     <button class="promo-close" type="button" aria-label="Aizvērt" data-i18n-aria-label="promoClose" data-promo-close>
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -441,8 +551,11 @@
       <p class="reservation-note" data-i18n="reservationNote">Profesionāla aprūpe. Ģimeniska vide. Cieņpilna ikdiena.</p>
     </div>
   </dialog>
-  <script src="translations.js?v=2" defer></script>
-  <script src="script.js?v=2" defer></script>
+  <!-- ================= POPUP END ================= -->
+
+  <!-- Scripts. Raise ?v= number after editing js/ files -->
+  <script src="js/translations.js?v=4" defer></script>
+  <script src="js/script.js?v=4" defer></script>
 </body>
 
 </html>

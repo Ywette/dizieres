@@ -30,8 +30,6 @@ if (languagePicker && typeof siteTranslations !== 'undefined') {
   var languageButton = languagePicker.querySelector('.language-face');
   var languageMenu = languagePicker.querySelector('.language-menu');
   var languageFlag = languageButton.querySelector('.language-flag');
-  var languageCode = languagePicker.querySelector('.language-code');
-  var languageCodes = { lv: 'LV', ru: 'RU', en: 'ENG' };
   var translatedContent = [];
   [null, 'aria-label', 'alt', 'content', 'placeholder'].forEach(function (attribute) {
     var marker = attribute ? 'data-i18n-' + attribute : 'data-i18n';
@@ -54,7 +52,6 @@ if (languagePicker && typeof siteTranslations !== 'undefined') {
       option.setAttribute('aria-current', option.dataset.lang === siteLanguage ? 'true' : 'false');
     });
     languagePicker.dataset.language = siteLanguage;
-    languageCode.textContent = languageCodes[siteLanguage];
     translatedContent.forEach(function (item) {
       var value = copy ? copy[item.key] : item.latvian;
       if (item.attribute) item.element.setAttribute(item.attribute, value);
