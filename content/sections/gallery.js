@@ -14,7 +14,6 @@
               width/height = real pixel size (keeps the layout steady while loading).
        Video: { video: "videos/name.mp4", label: { lv: "...", en: "...", ru: "..." } }
      Put new photos in images/photos/ and videos in videos/.
-     Also put an 800 px wide copy of each photo (same file name) in images/photos/mobile/ for phones.
 
    TEXTS: every text has three languages side by side:
      { lv: "latviski", en: "in English", ru: "по-русски" }

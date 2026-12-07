@@ -97,25 +97,16 @@
     var className = 'btn' + (data.style === 'secondary' ? ' btn-secondary' : '') + (extraClass ? ' ' + extraClass : '');
     return withText(el('a', className, { href: data.link, 'data-reservation': data.reservation || null }), data.text);
   }
-  // Photos wider than 800px also have a lighter 800px copy in images/photos/mobile/ (same file name).
-  // Phones download that copy; larger screens get the full photo.
-  var MOBILE_PHOTO_WIDTH = 800;
   function image(data, options) {
     var lazy = !(options && options.priority);
-    var src = data.src || data.image;
-    var hasMobile = data.width > MOBILE_PHOTO_WIDTH && /^images\/photos\/[^/]+$/.test(src);
     var img = el('img', null, {
-      src: src,
-      srcset: hasMobile ? src.replace('images/photos/', 'images/photos/mobile/') + ' ' + MOBILE_PHOTO_WIDTH + 'w, ' + src + ' ' + data.width + 'w' : null,
-      sizes: hasMobile ? (options && options.sizes) || '100vw' : null,
+      src: data.src || data.image,
       width: data.width,
       height: data.height,
       loading: lazy ? 'lazy' : null,
       decoding: lazy ? 'async' : null,
       fetchpriority: lazy ? null : 'high'
     });
-    // No mobile copy yet (e.g. a newly added photo): fall back to the full photo.
-    if (hasMobile) img.addEventListener('error', function () { img.removeAttribute('srcset'); }, { once: true });
     return withAttribute(img, 'alt', data.alt || '');
   }
   function sectionHeader(section, titleId, extraClass) {
@@ -173,7 +164,7 @@
       grid.appendChild(copy);
       if (s.image) {
         var figure = el('figure', 'photo-slot hero-photo');
-        figure.appendChild(image(s.image, { priority: true, sizes: '(max-width:760px) 100vw, 560px' }));
+        figure.appendChild(image(s.image, { priority: true }));
         grid.appendChild(figure);
       }
       wrap.appendChild(grid);
@@ -207,7 +198,7 @@
       grid.appendChild(textBox);
       if (s.image) {
         var figure = el('figure', 'photo-slot about-photo');
-        figure.appendChild(image(s.image, { sizes: '(max-width:760px) 100vw, 480px' }));
+        figure.appendChild(image(s.image));
         grid.appendChild(figure);
       }
       parts.body.appendChild(grid);
@@ -227,7 +218,7 @@
           video.muted = true; // the attribute alone does not mute a video created by script
           figure.appendChild(withAttribute(video, 'aria-label', item.label || ''));
         } else {
-          figure.appendChild(image(item, { sizes: '(max-width:1150px) 100vw, 1120px' }));
+          figure.appendChild(image(item));
         }
         track.appendChild(figure);
       });
