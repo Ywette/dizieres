@@ -49,7 +49,7 @@ addSection({
     }
   ],
   image: {
-    src: "images/photos/dizieres-home.webp",
+    src: "images/photos/1-dizieres-home.webp",
     width: 1448,
     height: 1086,
     alt: {

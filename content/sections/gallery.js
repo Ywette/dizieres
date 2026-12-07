@@ -37,7 +37,7 @@ addSection({
   },
   items: [
     {
-      image: "images/photos/dizieres-home.webp",
+      image: "images/photos/1-dizieres-home.webp",
       width: 1448,
       height: 1086,
       alt: {
@@ -47,7 +47,7 @@ addSection({
       }
     },
     {
-      image: "images/photos/dizieres_eka.webp",
+      image: "images/photos/2-dizieres_eka.webp",
       width: 621,
       height: 350,
       alt: {
@@ -57,7 +57,7 @@ addSection({
       }
     },
     {
-      image: "images/photos/socialais-aprupes-nams-dizieres.webp",
+      image: "images/photos/3-socialais-aprupes-nams-dizieres.webp",
       width: 1048,
       height: 885,
       alt: {
@@ -67,7 +67,7 @@ addSection({
       }
     },
     {
-      image: "images/photos/istabina-dizieres-socialais-aprupes-nams.webp",
+      image: "images/photos/4-istabina-dizieres-socialais-aprupes-nams.webp",
       width: 1600,
       height: 1200,
       alt: {
@@ -77,7 +77,7 @@ addSection({
       }
     },
     {
-      image: "images/photos/dizieres-noskana.webp",
+      image: "images/photos/5-dizieres-noskana.webp",
       width: 1200,
       height: 1600,
       alt: {
@@ -87,7 +87,7 @@ addSection({
       }
     },
     {
-      image: "images/photos/svetku-aktivitates.webp",
+      image: "images/photos/7-svetku-aktivitates.webp",
       width: 1600,
       height: 1200,
       alt: {
@@ -97,7 +97,7 @@ addSection({
       }
     },
     {
-      image: "images/photos/svetku-mielasts.webp",
+      image: "images/photos/8-svetku-mielasts.webp",
       width: 1200,
       height: 1103,
       alt: {
@@ -107,7 +107,7 @@ addSection({
       }
     },
     {
-      image: "images/photos/uzkodas-aktivitate-garsigi.webp",
+      image: "images/photos/9-uzkodas-aktivitate-garsigi.webp",
       width: 1600,
       height: 1200,
       alt: {
@@ -117,7 +117,7 @@ addSection({
       }
     },
     {
-      image: "images/photos/izzinosa-nodarbiba.webp",
+      image: "images/photos/10-izzinosa-nodarbiba.webp",
       width: 1080,
       height: 1134,
       alt: {
