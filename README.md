@@ -184,3 +184,9 @@ To preview before publishing, open `index.html` from your computer in a browser 
 ## 7. Before the official launch
 
 - When the domain dizieres.lv is connected, enter it in GitHub → Settings → Pages → Custom domain.
+
+
+
+## 8. Request form
+
+- At the moment form sends data to digital.flow.agent@gmail.com email. After web site launch, update email who will receive information.

@@ -60,6 +60,13 @@ function updateMenuLabel() {
   menuToggle.setAttribute('aria-label', label);
 }
 
+// LANGUAGE SWITCH
+// 1. Elements with data-i18n="key" (or data-i18n-alt / -aria-label / -placeholder / -content) are translatable.
+//    Latvian text is what the page shows first; EN/RU texts are in siteTranslations[en|ru][key]
+//    (js/translations.js + texts from content/ files, registered by js/render.js).
+// 2. At start the Latvian text of every such element is remembered.
+// 3. setLanguage(lang) puts the EN/RU text (or the remembered Latvian) into each element.
+// 4. The choice is saved in the browser (localStorage) and used on the next visit.
 if (languagePicker && typeof siteTranslations !== 'undefined') {
   var languageButton = languagePicker.querySelector('.language-face');
   var languageMenu = languagePicker.querySelector('.language-menu');

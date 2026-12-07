@@ -123,6 +123,26 @@
     return { node: node, body: container };
   }
 
+  // Price heading "Name — price": the part after " — " is wrapped separately,
+  // so on phones the price can move to its own line (see .price-amount in style.css).
+  var PRICE_SEPARATOR = ' — ';
+  function splitPart(value, index) {
+    if (typeof value !== 'object') return String(value).split(PRICE_SEPARATOR)[index];
+    var part = {};
+    Object.keys(value).forEach(function (language) { part[language] = value[language].split(PRICE_SEPARATOR)[index]; });
+    return part;
+  }
+  function priceTitle(value) {
+    var h3 = el('h3');
+    var texts = typeof value === 'object' && value ? Object.keys(value).map(function (k) { return value[k]; }) : [String(value)];
+    var splittable = texts.every(function (t) { return t.split(PRICE_SEPARATOR).length === 2; });
+    if (!splittable) return withText(h3, value);
+    h3.appendChild(withText(el('span', 'price-name'), splitPart(value, 0)));
+    h3.appendChild(el('span', 'price-separator', { 'aria-hidden': 'true' })).textContent = PRICE_SEPARATOR;
+    h3.appendChild(withText(el('span', 'price-amount'), splitPart(value, 1)));
+    return h3;
+  }
+
   /* ---------- RENDERERS: one per section "type" ---------- */
   var RENDERERS = {
     'hero': function (s) {
@@ -217,7 +237,7 @@
       var grid = el('div', 'price-grid');
       list(s.cards).forEach(function (card) {
         var article = el('article', 'price');
-        article.appendChild(withText(el('h3'), card.title));
+        article.appendChild(priceTitle(card.title));
         list(card.paragraphs).forEach(function (p) { article.appendChild(withText(el('p'), p)); });
         if (card.list && card.list.length) {
           var ul = el('ul');
