@@ -34,6 +34,7 @@ js/script.js               Behaviour: menu, language switch, popup, form sending
 js/translations.js         EN/RU interface texts: browser tab title, Google description, screen-reader labels
 images/logo/               Logo
 images/photos/             Photos used on the page
+images/photos/mobile/      Lighter 800 px wide copies of the same photos, loaded on phones
 videos/                    Videos used on the page
 ```
 
@@ -79,6 +80,8 @@ Every list is a series of `{ ... }` blocks separated by commas.
 
 ### Add a photo to the gallery
 1. Save the photo as `.webp` (about 1600 px on the longest side) in `images/photos/`.
+   Also save an 800 px wide copy with the same file name in `images/photos/mobile/` (phones load it).
+   Without it, phones simply load the full photo.
 2. In `content/sections/gallery.js`, copy a photo block and change it:
    ```js
    {

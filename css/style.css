@@ -150,12 +150,19 @@ p {margin:0 0 16px}
 .soft-section {background:var(--paper-2);border-block:1px solid var(--border)}
 .about-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,4vw,48px);align-items:start}
 .about-text .lead {color:var(--ink)}
-.gallery-grid {columns:3 280px;column-gap:18px}
-.gallery-item {break-inside:avoid;margin:0 0 18px;overflow:hidden;border-radius:20px;background:var(--paper-2);box-shadow:0 1px 2px rgba(36,61,37,.06)}
+/* Columns are filled by js/render.js in zigzag order (next photo into the shortest column). */
+.gallery-grid {display:flex;align-items:flex-start;gap:18px}
+.gallery-column {flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:18px}
+.gallery-item {margin:0;overflow:hidden;border-radius:20px;background:var(--paper-2);box-shadow:0 1px 2px rgba(36,61,37,.06)}
 .gallery-item img,.gallery-item video {display:block;width:100%;height:auto}
 .gallery-item img {transition:transform .5s ease}
 .gallery-item:hover img {transform:scale(1.03)}
 @media (prefers-reduced-motion:reduce) {.gallery-item img {transition:none}.gallery-item:hover img {transform:none}}
+/* Phones: gallery in 2 smaller columns instead of 1 full-width column */
+@media (max-width:600px) {
+  .gallery-grid,.gallery-column {gap:10px}
+  .gallery-item {border-radius:14px}
+}
 
 .services-cta {margin-top:28px}
 .service-list {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3.5vw,56px)}
@@ -330,6 +337,11 @@ footer {background:#3e3c31;color:#f9efc6;padding-top:clamp(28px,3.5vw,40px)}
 footer a {color:#f9efc6;text-decoration:none}
 footer a:hover {text-decoration:underline;text-underline-offset:3px}
 footer a:focus-visible {outline:2px solid #75ca4f;outline-offset:3px;border-radius:4px}
+.footer-contacts .footer-map {display:flex;align-items:flex-start;gap:8px}
+.footer-map-icon {display:grid;flex:none;margin-top:1px;color:#75ca4f}
+.footer-map-icon svg {width:20px;height:20px}
+.footer-map:hover {text-decoration:none}
+.footer-map:hover .footer-map-lines, .footer-map:focus-visible .footer-map-lines {text-decoration:underline;text-underline-offset:3px}
 .footer-bottom {display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin-top:clamp(20px,2.5vw,28px);padding-block:14px;border-top:1px solid #64a34f;font-size:14px;color:#f9efc6}
 .footer-bottom p {margin:0}
 .footer-social-list {display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:4px 0 0;padding:0;list-style:none}
@@ -379,6 +391,7 @@ html.nav-compact header.is-menu-open nav .reservation-nav {margin-top:10px}
   .hero-grid {grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:stretch;gap:clamp(20px,3vh,28px)}
   .hero-copy {align-self:start}
   .hero-photo {height:auto;min-height:56vw}
+  .about-photo {aspect-ratio:4/3}
   .hero h1 {font-size:clamp(34px,9vw,46px)}
   .subtitle {font-size:20px}
   .hero .subtitle {margin-bottom:44px}

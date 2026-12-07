@@ -95,16 +95,25 @@
     var className = 'btn' + (data.style === 'secondary' ? ' btn-secondary' : '') + (extraClass ? ' ' + extraClass : '');
     return withText(el('a', className, { href: data.link, 'data-reservation': data.reservation || null }), data.text);
   }
+  // Photos wider than 800px also have a lighter 800px copy in images/photos/mobile/ (same file name).
+  // Phones download that copy; larger screens get the full photo.
+  var MOBILE_PHOTO_WIDTH = 800;
   function image(data, options) {
     var lazy = !(options && options.priority);
+    var src = data.src || data.image;
+    var hasMobile = data.width > MOBILE_PHOTO_WIDTH && /^images\/photos\/[^/]+$/.test(src);
     var img = el('img', null, {
-      src: data.src || data.image,
+      src: src,
+      srcset: hasMobile ? src.replace('images/photos/', 'images/photos/mobile/') + ' ' + MOBILE_PHOTO_WIDTH + 'w, ' + src + ' ' + data.width + 'w' : null,
+      sizes: hasMobile ? (options && options.sizes) || '100vw' : null,
       width: data.width,
       height: data.height,
       loading: lazy ? 'lazy' : null,
       decoding: lazy ? 'async' : null,
       fetchpriority: lazy ? null : 'high'
     });
+    // No mobile copy yet (e.g. a newly added photo): fall back to the full photo.
+    if (hasMobile) img.addEventListener('error', function () { img.removeAttribute('srcset'); }, { once: true });
     return withAttribute(img, 'alt', data.alt || '');
   }
   function sectionHeader(section, titleId, extraClass) {
@@ -162,7 +171,7 @@
       grid.appendChild(copy);
       if (s.image) {
         var figure = el('figure', 'photo-slot hero-photo');
-        figure.appendChild(image(s.image, { priority: true }));
+        figure.appendChild(image(s.image, { priority: true, sizes: '(max-width:760px) 100vw, 560px' }));
         grid.appendChild(figure);
       }
       wrap.appendChild(grid);
@@ -196,7 +205,7 @@
       grid.appendChild(textBox);
       if (s.image) {
         var figure = el('figure', 'photo-slot about-photo');
-        figure.appendChild(image(s.image));
+        figure.appendChild(image(s.image, { sizes: '(max-width:760px) 100vw, 480px' }));
         grid.appendChild(figure);
       }
       parts.body.appendChild(grid);
@@ -206,17 +215,46 @@
     'gallery': function (s) {
       var parts = shell(s);
       var grid = el('div', 'gallery-grid');
-      list(s.items).forEach(function (item) {
+      // Each tile knows its shape (height / width) so it can be placed before it has loaded.
+      var tiles = list(s.items).map(function (item) {
         var figure = el('figure', 'gallery-item');
+        var tile = { node: figure, shape: item.width && item.height ? item.height / item.width : 9 / 16 };
         if (item.video) {
           var video = el('video', null, { src: item.video + '#t=0.1', controls: true, muted: true, playsinline: true, preload: 'metadata' });
           video.muted = true; // the attribute alone does not mute a video created by script
+          video.addEventListener('loadedmetadata', function () {
+            if (!video.videoWidth) return;
+            tile.shape = video.videoHeight / video.videoWidth;
+            arrange();
+          }, { once: true });
           figure.appendChild(withAttribute(video, 'aria-label', item.label || ''));
         } else {
-          figure.appendChild(image(item));
+          figure.appendChild(image(item, { sizes: '(max-width:900px) 50vw, 360px' }));
         }
-        grid.appendChild(figure);
+        return tile;
       });
+      // Zigzag order: every next photo goes into the currently shortest column,
+      // so the list order (1, 2, 3 …) reads left-right and top-down.
+      // 2 columns up to 900px wide screens, 3 columns above.
+      var twoColumns = window.matchMedia('(max-width:900px)');
+      function arrange() {
+        var count = twoColumns.matches ? 2 : 3;
+        var columns = [];
+        var heights = [];
+        grid.textContent = '';
+        for (var i = 0; i < count; i++) {
+          columns.push(grid.appendChild(el('div', 'gallery-column')));
+          heights.push(0);
+        }
+        tiles.forEach(function (tile) {
+          var shortest = heights.indexOf(Math.min.apply(null, heights));
+          columns[shortest].appendChild(tile.node);
+          heights[shortest] += tile.shape + 0.06; // + the gap below each tile
+        });
+      }
+      arrange();
+      if (twoColumns.addEventListener) twoColumns.addEventListener('change', arrange);
+      else if (twoColumns.addListener) twoColumns.addListener(arrange);
       parts.body.appendChild(grid);
       return parts.node;
     },
@@ -477,11 +515,15 @@
 
     var addressBox = el('div');
     addressBox.appendChild(withText(el('h2', 'footer-heading'), labels.addressTitle));
-    var map = el('a', null, { href: (info.address || {}).mapLink, target: '_blank', rel: 'noopener noreferrer' });
+    var map = el('a', 'footer-map', { href: (info.address || {}).mapLink, target: '_blank', rel: 'noopener noreferrer' });
+    // Map pin in front of the address shows that it opens Google Maps.
+    map.appendChild(withHtml(el('span', 'footer-map-icon', { 'aria-hidden': 'true' }), lineIcon('pin')));
+    var mapLines = el('span', 'footer-map-lines');
     list((info.address || {}).lines).forEach(function (line, index) {
-      if (index > 0) map.appendChild(el('br'));
-      map.appendChild(withText(el('span'), line));
+      if (index > 0) mapLines.appendChild(el('br'));
+      mapLines.appendChild(withText(el('span'), line));
     });
+    map.appendChild(mapLines);
     addressBox.appendChild(map);
     contacts.appendChild(addressBox);
 

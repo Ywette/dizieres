@@ -14,6 +14,7 @@
               width/height = real pixel size (keeps the layout steady while loading).
        Video: { video: "videos/name.mp4", label: { lv: "...", en: "...", ru: "..." } }
      Put new photos in images/photos/ and videos in videos/.
+     Also put an 800 px wide copy of each photo (same file name) in images/photos/mobile/ for phones.
 
    TEXTS: every text has three languages side by side:
      { lv: "latviski", en: "in English", ru: "по-русски" }
@@ -36,6 +37,46 @@ addSection({
   },
   items: [
     {
+      image: "images/photos/dizieres-home.webp",
+      width: 1448,
+      height: 1086,
+      alt: {
+        lv: "Sociālās aprūpes centra „Dižieres” ēka zaļumos Puzes pagastā, Ventspils novadā",
+        en: "The Dižieres social care centre building surrounded by greenery in Puze parish, Ventspils municipality",
+        ru: "Здание центра социального ухода «Дижиерес» в окружении зелени, Пузская волость, Вентспилсский край"
+      }
+    },
+    {
+      image: "images/photos/dizieres_eka.webp",
+      width: 621,
+      height: 350,
+      alt: {
+        lv: "Sociālās aprūpes centra „Dižieres” ēka un sēta Puzes pagastā, Ventspils novadā",
+        en: "The Dižieres social care centre building and grounds in Puze parish, Ventspils municipality",
+        ru: "Здание и территория центра социального ухода «Дижиерес», Пузская волость, Вентспилсский край"
+      }
+    },
+    {
+      image: "images/photos/socialais-aprupes-nams-dizieres.webp",
+      width: 1048,
+      height: 885,
+      alt: {
+        lv: "Mājīga divvietīga istaba sociālās aprūpes centrā „Dižieres”",
+        en: "A cosy twin room at the Dižieres social care centre",
+        ru: "Уютная двухместная комната в центре социального ухода «Дижиерес»"
+      }
+    },
+    {
+      image: "images/photos/istabina-dizieres-socialais-aprupes-nams.webp",
+      width: 1600,
+      height: 1200,
+      alt: {
+        lv: "Divvietīga istaba ar iebūvētu skapi sociālās aprūpes centrā „Dižieres”",
+        en: "A twin room with a built-in wardrobe at the Dižieres social care centre",
+        ru: "Двухместная комната со встроенным шкафом в центре социального ухода «Дижиерес»"
+      }
+    },
+    {
       image: "images/photos/dizieres-noskana.webp",
       width: 1200,
       height: 1600,
@@ -56,26 +97,6 @@ addSection({
       }
     },
     {
-      image: "images/photos/pastaiga-ektivitate.webp",
-      width: 1200,
-      height: 1600,
-      alt: {
-        lv: "Iemītnieki ar aprūpētāju pastaigā pa koku aleju pie sociālās aprūpes centra „Dižieres” Puzes pagastā",
-        en: "Residents walking with a carer along the tree-lined lane at the Dižieres social care centre in Puze parish",
-        ru: "Проживающие с сотрудником на прогулке по аллее у центра социального ухода «Дижиерес» в Пузской волости"
-      }
-    },
-    {
-      image: "images/photos/uzkodas-aktivitate-garsigi.webp",
-      width: 1600,
-      height: 1200,
-      alt: {
-        lv: "Svētku galds ar mājās gatavotiem ēdieniem — ēdināšana senioriem centrā „Dižieres”",
-        en: "A festive table with home-cooked food — meals for seniors at Dižieres",
-        ru: "Праздничный стол с домашними блюдами — питание для пожилых в «Дижиерес»"
-      }
-    },
-    {
       image: "images/photos/svetku-mielasts.webp",
       width: 1200,
       height: 1600,
@@ -86,43 +107,13 @@ addSection({
       }
     },
     {
-      image: "images/photos/dizieres_eka.webp",
-      width: 621,
-      height: 350,
-      alt: {
-        lv: "Sociālās aprūpes centra „Dižieres” ēka un sēta Puzes pagastā, Ventspils novadā",
-        en: "The Dižieres social care centre building and grounds in Puze parish, Ventspils municipality",
-        ru: "Здание и территория центра социального ухода «Дижиерес», Пузская волость, Вентспилсский край"
-      }
-    },
-    {
-      image: "images/photos/socialais-aprupes-nams-dizieres.webp",
-      width: 1200,
-      height: 1600,
-      alt: {
-        lv: "Mājīga divvietīga istaba sociālās aprūpes centrā „Dižieres”",
-        en: "A cosy twin room at the Dižieres social care centre",
-        ru: "Уютная двухместная комната в центре социального ухода «Дижиерес»"
-      }
-    },
-    {
-      image: "images/photos/dizieres-home.webp",
-      width: 1448,
-      height: 1086,
-      alt: {
-        lv: "Sociālās aprūpes centra „Dižieres” ēka zaļumos Puzes pagastā, Ventspils novadā",
-        en: "The Dižieres social care centre building surrounded by greenery in Puze parish, Ventspils municipality",
-        ru: "Здание центра социального ухода «Дижиерес» в окружении зелени, Пузская волость, Вентспилсский край"
-      }
-    },
-    {
-      image: "images/photos/istabina-dizieres-socialais-aprupes-nams.webp",
+      image: "images/photos/uzkodas-aktivitate-garsigi.webp",
       width: 1600,
       height: 1200,
       alt: {
-        lv: "Divvietīga istaba ar iebūvētu skapi sociālās aprūpes centrā „Dižieres”",
-        en: "A twin room with a built-in wardrobe at the Dižieres social care centre",
-        ru: "Двухместная комната со встроенным шкафом в центре социального ухода «Дижиерес»"
+        lv: "Svētku galds ar mājās gatavotiem ēdieniem — ēdināšana senioriem centrā „Dižieres”",
+        en: "A festive table with home-cooked food — meals for seniors at Dižieres",
+        ru: "Праздничный стол с домашними блюдами — питание для пожилых в «Дижиерес»"
       }
     },
     {
@@ -141,6 +132,16 @@ addSection({
         lv: "Video: garšīgs ēdiens senioriem sociālās aprūpes centrā „Dižieres”",
         en: "Video: delicious food for seniors at the Dižieres social care centre",
         ru: "Видео: вкусная еда для пожилых в центре социального ухода «Дижиерес»"
+      }
+    },
+    {
+      image: "images/photos/pastaiga-ektivitate.webp",
+      width: 1200,
+      height: 1600,
+      alt: {
+        lv: "Iemītnieki ar aprūpētāju pastaigā pa koku aleju pie sociālās aprūpes centra „Dižieres” Puzes pagastā",
+        en: "Residents walking with a carer along the tree-lined lane at the Dižieres social care centre in Puze parish",
+        ru: "Проживающие с сотрудником на прогулке по аллее у центра социального ухода «Дижиерес» в Пузской волости"
       }
     }
   ]
