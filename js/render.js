@@ -378,6 +378,21 @@
     emailBox.appendChild(withText(el('h2', 'footer-heading'), labels.emailTitle));
     emailBox.appendChild(withText(el('a', null, { href: 'mailto:' + info.email }), info.email));
     contacts.appendChild(emailBox);
+
+    if (list(info.social).length) {
+      var socialBox = el('div', 'footer-social');
+      socialBox.appendChild(withText(el('h2', 'footer-heading'), labels.socialTitle));
+      var socialList = el('ul', 'footer-social-list');
+      list(info.social).forEach(function (item) {
+        var li = el('li');
+        var link = el('a', null, { href: item.link, target: '_blank', rel: 'noopener noreferrer', 'aria-label': item.name });
+        link.innerHTML = filledIcon(item.icon);
+        li.appendChild(link);
+        socialList.appendChild(li);
+      });
+      socialBox.appendChild(socialList);
+      contacts.appendChild(socialBox);
+    }
     top.appendChild(contacts);
 
     var bottom = el('div', 'container footer-bottom');

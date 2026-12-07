@@ -8,6 +8,28 @@ window.initSite = function initSite() {
 var menuToggle = document.querySelector('.menu-toggle');
 var siteHeader = document.querySelector('header');
 var siteTopbar = document.querySelector('.topbar');
+var headerInner = document.querySelector('.header-inner');
+
+// Burger menu: switch it on only when logo, phones, menu and language picker
+// do not fit in one row (works for any language and any number of menu items).
+function updateCompactHeader() {
+  if (!headerInner) return;
+  var root = document.documentElement;
+  var wasCompact = root.classList.contains('nav-compact');
+  root.classList.remove('nav-compact');
+  var gap = parseFloat(window.getComputedStyle(headerInner).columnGap) || 0;
+  var needed = 0;
+  var visible = 0;
+  Array.prototype.forEach.call(headerInner.children, function (child) {
+    if (window.getComputedStyle(child).display === 'none') return;
+    needed += Math.max(child.offsetWidth, child.scrollWidth);
+    visible += 1;
+  });
+  needed += gap * Math.max(visible - 1, 0) + 24; // 24px extra breathing room around the phones
+  var compact = needed > headerInner.clientWidth;
+  root.classList.toggle('nav-compact', compact);
+  if (wasCompact && !compact) setMenu(false);
+}
 var languagePicker = document.querySelector('.language-picker');
 var siteLanguage = 'lv';
 var languageStorageKey = 'dizieres-language';
@@ -63,6 +85,7 @@ if (languagePicker && typeof siteTranslations !== 'undefined') {
       else item.element.textContent = value;
     });
     updateMenuLabel();
+    updateCompactHeader();
   }
 
   var savedLanguage;
@@ -208,9 +231,7 @@ if (menuToggle) {
       menuToggle.focus();
     }
   });
-  window.addEventListener('resize', function () {
-    if (!window.matchMedia('(max-width: 980px)').matches) setMenu(false);
-  });
+  window.addEventListener('resize', updateCompactHeader);
 }
 
 var navLinks = Array.prototype.slice.call(document.querySelectorAll('nav a[href^="#"]'));
@@ -257,4 +278,7 @@ if (reservationPromo && typeof reservationPromo.showModal === 'function') {
     }, Number(reservationPromo.dataset.delay) || 0);
   }
 }
+
+updateCompactHeader();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateCompactHeader);
 };

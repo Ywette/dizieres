@@ -25,6 +25,11 @@
 addSection({
   type: "contact-form",
   id: "kontaktforma",
+  menu: {
+    lv: "Sazināties",
+    en: "Contact",
+    ru: "Связаться"
+  },
   eyebrow: {
     lv: "Kontaktforma",
     en: "Contact form",

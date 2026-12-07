@@ -77,6 +77,11 @@ var siteInfo = {
       en: "Email",
       ru: "Эл. почта"
     },
+    socialTitle: {
+      lv: "Sociālie tīkli",
+      en: "Social media",
+      ru: "Социальные сети"
+    },
     copyrightYear: "2026",
     developedBy: {
       lv: "Mājaslapu izstrādājs - Digital Flow",
