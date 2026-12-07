@@ -466,6 +466,13 @@
     var labels = info.footer || {};
     var top = el('div', 'container footer-grid');
     top.appendChild(withText(el('p', 'footer-name', { id: 'footer-title' }), info.name));
+    if (labels.unitNumber) {
+      var unit = el('p', 'footer-unit');
+      unit.appendChild(withText(el('span', 'footer-unit-label'), labels.unitNumber.label));
+      unit.appendChild(document.createTextNode(' '));
+      unit.appendChild(withText(el('span'), labels.unitNumber.value));
+      top.appendChild(unit);
+    }
     var contacts = el('address', 'footer-contacts');
 
     var addressBox = el('div');
