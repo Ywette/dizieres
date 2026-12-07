@@ -170,14 +170,17 @@ if (contactForm) {
     'contact-email': { required: true, pattern: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, error: 'errorEmail' },
     'contact-resident': { pattern: namePattern, error: 'errorName' },
     'contact-age': { pattern: /^\d{1,3}$/, max: 120, error: 'errorAge' },
-    'contact-message': { required: true }
+    'contact-message': { required: true },
+    'contact-consent': { required: true, checkbox: true, error: 'errorConsent' }
   };
   function validateField(field) {
     var rule = fieldRules[field.id];
     if (!rule) return true;
     var value = field.value.trim();
     var errorKey = '';
-    if (!field.disabled && !field.matches(':disabled')) {
+    if (rule.checkbox) {
+      errorKey = field.checked ? '' : rule.error;
+    } else if (!field.disabled && !field.matches(':disabled')) {
       if (field.validity && field.validity.badInput) errorKey = rule.error;
       else if (!value) errorKey = rule.required ? 'errorRequired' : '';
       else if (rule.pattern && !rule.pattern.test(value)) errorKey = rule.error;
@@ -197,6 +200,7 @@ if (contactForm) {
     if (!field) return;
     field.addEventListener('blur', function () { if (field.value.trim()) validateField(field); });
     field.addEventListener('input', function () { if (field.classList.contains('is-invalid')) validateField(field); });
+    field.addEventListener('change', function () { if (field.classList.contains('is-invalid')) validateField(field); });
   });
   function validateForm() {
     var firstInvalid = null;
@@ -233,7 +237,7 @@ if (contactForm) {
     var messageLabel = '';
     contactForm.querySelectorAll('label').forEach(function (label) {
       var field = label.control;
-      if (!field || field.matches(':disabled') || !field.value.trim()) return;
+      if (!field || field.type === 'checkbox' || field.matches(':disabled') || !field.value.trim()) return;
       var value = field.tagName === 'SELECT' ? latvianText(field.selectedOptions[0]) : field.value.trim();
       if (field.id === 'contact-message') {
         messageLabel = latvianText(label);
@@ -243,6 +247,14 @@ if (contactForm) {
       }
     });
     if (messageText) lines.push('', messageLabel + ':', messageText);
+    var consentBox = contactForm.querySelector('#contact-consent');
+    if (consentBox && consentBox.checked) {
+      lines.push('', (window.siteConsentEmailLine || 'Piekrišana datu apstrādei') + ': Jā, ' + new Date().toLocaleString('lv-LV'));
+    }
+    var newsletterBox = contactForm.querySelector('#contact-newsletter');
+    if (newsletterBox) {
+      lines.push((window.siteNewsletterEmailLine || 'Piekrišana jaunumu saņemšanai') + ': ' + (newsletterBox.checked ? 'Jā, ' + new Date().toLocaleString('lv-LV') : 'Nē'));
+    }
     payload.message = lines.join(String.fromCharCode(10));
     payload.replyto = contactForm.querySelector('#contact-email').value.trim();
 
@@ -338,6 +350,22 @@ if (reservationPromo && typeof reservationPromo.showModal === 'function') {
       if (!document.querySelector('dialog[open]')) reservationPromo.showModal();
     }, Number(reservationPromo.dataset.delay) || 0);
   }
+}
+
+var privacyDialog = document.querySelector('#privacy-policy');
+if (privacyDialog && typeof privacyDialog.showModal === 'function') {
+  function openPrivacy(event) {
+    if (event) event.preventDefault();
+    var openDialog = document.querySelector('dialog[open]');
+    if (openDialog && openDialog !== privacyDialog) openDialog.close();
+    if (!privacyDialog.open) privacyDialog.showModal();
+  }
+  document.querySelectorAll('[data-privacy]').forEach(function (link) { link.addEventListener('click', openPrivacy); });
+  privacyDialog.querySelectorAll('[data-privacy-close]').forEach(function (button) {
+    button.addEventListener('click', function () { privacyDialog.close(); });
+  });
+  privacyDialog.addEventListener('click', function (event) { if (event.target === privacyDialog) privacyDialog.close(); });
+  if (window.location.hash === '#privatuma-politika') openPrivacy();
 }
 
 updateCompactHeader();

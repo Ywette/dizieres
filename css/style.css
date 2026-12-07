@@ -244,10 +244,23 @@ label {font-weight:700;font-size:14px}
 input,select,textarea {font:inherit;color:var(--ink);border:1px solid #7f8f7a;border-radius:10px;padding:5px 8px;background:#fff;width:100%;min-height:34px}
 textarea {min-height:120px;resize:vertical}
 input::placeholder,textarea::placeholder {color:#687266}
-.checkline {display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:400;margin:16px 0 18px}
-.checkline input {width:18px;min-height:18px;height:18px;margin:3px 0 0;flex:none}
+.checkline {display:flex;gap:10px;align-items:center;font-size:14px;font-weight:400;margin:16px 0 18px}
+.checkline input {width:18px;min-height:18px;height:18px;margin:0;flex:none}
 .hint {font-size:13px;color:var(--muted);margin:14px 0 0}
 .hp {position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.consent-field .checkline {margin:2px 0 10px;font-size:15px}
+#contact-form .newsletter-line {margin:0 0 18px}
+#contact-form .newsletter-line label {font-weight:400;font-size:15px;line-height:1.45}
+.consent-field label {font-weight:400;font-size:15px;line-height:1.45}
+.consent-field a {color:var(--forest-deep);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.consent-field input.is-invalid {outline:2px solid #9b2c2c;outline-offset:2px}
+.privacy {width:min(760px,calc(100% - 32px))}
+.privacy-body {padding:clamp(32px,5vw,48px) clamp(20px,5vw,48px) clamp(24px,4vw,36px)}
+.privacy-body h2 {margin:0 48px 6px 0;font:500 clamp(28px,4vw,38px)/1.15 var(--serif);color:var(--forest-deep)}
+.privacy-updated {margin:0 0 20px;font-size:14px;color:var(--muted)}
+.privacy-body h3 {margin:22px 0 6px;font-size:18px}
+.privacy-body p {margin:0 0 10px;line-height:1.6}
+.privacy-body .btn {margin-top:18px}
 .field-head {display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .field-error {margin:0;font-size:13px;font-weight:600;color:#9b2c2c;line-height:1.2;text-align:right}
 .field-error:empty {display:none}

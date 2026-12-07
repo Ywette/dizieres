@@ -16,6 +16,7 @@
                  value "general" hides the resident fields. Keep these two values.
      messages  - texts shown while sending, after success and after an error.
      errors    - short error texts shown above a field that is filled in wrongly.
+     consent   - text of the required consent checkbox. emailLine = how consent is recorded in the email.
 
    TEXTS: every text has three languages side by side:
      { lv: "latviski", en: "in English", ru: "по-русски" }
@@ -185,6 +186,15 @@ addSection({
       }
     }
   ],
+  consent: {
+    // Required checkbox before the send button; the privacy policy link text comes from content/privacy.js
+    text: {
+      lv: "Piekrītu formā norādīto datu apstrādei, lai saņemtu atbildi.",
+      en: "I agree to the processing of the data in this form to receive a reply.",
+      ru: "Я согласен(-на) на обработку указанных в форме данных для получения ответа."
+    },
+    emailLine: "Piekrišana datu apstrādei"
+  },
   sendButton: {
     lv: "Nosūtīt",
     en: "Send",
@@ -232,6 +242,11 @@ addSection({
       lv: "Nepareizs vecums",
       en: "Invalid age",
       ru: "Неверный возраст"
+    },
+    consent: {
+      lv: "Nepieciešama piekrišana",
+      en: "Consent required",
+      ru: "Требуется согласие"
     }
   }
 });

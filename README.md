@@ -16,6 +16,7 @@ content/                   ALL PAGE CONTENT. This is where you edit.
   sections.js              Which sections appear and in which order
   site.js                  Phones, email, address, social media, menu button, footer
   popup.js                 "18 jaunas vietas" popup window
+  privacy.js               Privacy policy (window opened from the form consent line and the footer)
   sections/                One file per section:
     hero.js                  First screen: title, sentence, buttons, main photo
     values.js                "Mūsu vērtības" cards
@@ -161,6 +162,9 @@ Common section settings:
   - `"general"` hides the extra resident fields.
 - Fields are checked before sending (letters in names, numbers in phone, valid email, age up to 120).
   The short error texts are in `contact-form.js` → `errors`.
+- A consent checkbox with a link to the privacy policy must be ticked before sending.
+  Its text is in `contact-form.js` → `consent`; the policy text is in `content/privacy.js`.
+  Each email ends with the line "Piekrišana datu apstrādei: Jā, <date and time>" as a record of consent.
 - Emails sometimes land in spam. Mark them "Not spam" in the mailbox.
 
 ---
@@ -179,6 +183,4 @@ To preview before publishing, open `index.html` from your computer in a browser 
 
 ## 7. Before the official launch
 
-- `index.html` contains `<meta name="robots" content="noindex, nofollow">`.
-  It hides the site from Google while prices are not approved. **Delete that line when the site goes live.**
 - When the domain dizieres.lv is connected, enter it in GitHub → Settings → Pages → Custom domain.

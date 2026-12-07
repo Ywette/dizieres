@@ -295,6 +295,33 @@
       grid.appendChild(field('contact-message', f.message, el('textarea', null, { id: 'contact-message', name: 'message', rows: '3', required: true, maxlength: '1200' })));
       form.appendChild(grid);
 
+      if (s.consent) {
+        var consentBox = el('div', 'field consent-field');
+        var consentHead = el('div', 'field-head');
+        consentHead.appendChild(el('span'));
+        consentHead.appendChild(el('span', 'field-error', { id: 'contact-consent-error', 'aria-live': 'polite' }));
+        consentBox.appendChild(consentHead);
+        var consentLine = el('div', 'checkline');
+        consentLine.appendChild(el('input', null, { type: 'checkbox', id: 'contact-consent', required: true, 'aria-describedby': 'contact-consent-error' }));
+        var consentText = el('span');
+        consentText.appendChild(withText(el('label', null, { for: 'contact-consent' }), s.consent.text));
+        if (window.sitePrivacy) {
+          consentText.appendChild(document.createTextNode(' '));
+          consentText.appendChild(withText(el('a', null, { href: '#privatuma-politika', 'data-privacy': true }), window.sitePrivacy.linkText));
+        }
+        consentLine.appendChild(consentText);
+        consentBox.appendChild(consentLine);
+        form.appendChild(consentBox);
+        window.siteConsentEmailLine = text(s.consent.emailLine).lv;
+      }
+      if (s.newsletter) {
+        var newsLine = el('div', 'checkline newsletter-line');
+        newsLine.appendChild(el('input', null, { type: 'checkbox', id: 'contact-newsletter', name: 'newsletter' }));
+        newsLine.appendChild(withText(el('label', null, { for: 'contact-newsletter' }), s.newsletter.text));
+        form.appendChild(newsLine);
+        window.siteNewsletterEmailLine = text(s.newsletter.emailLine).lv;
+      }
+
       var send = el('button', 'btn', { type: 'submit' });
       send.appendChild(withText(el('span'), s.sendButton));
       form.appendChild(send);
@@ -309,7 +336,7 @@
         contactFailed: text(messages.failed, 'contactFailed').lv
       };
       var errors = s.errors || {};
-      ['required', 'name', 'phone', 'email', 'age'].forEach(function (name) {
+      ['required', 'name', 'phone', 'email', 'age', 'consent'].forEach(function (name) {
         var key = 'error' + name.charAt(0).toUpperCase() + name.slice(1);
         window.siteContactMessages[key] = text(errors[name], key).lv;
       });
@@ -409,6 +436,11 @@
     copyright.appendChild(document.createTextNode('© ' + (labels.copyrightYear || '') + ' '));
     copyright.appendChild(withText(el('span'), info.name));
     bottom.appendChild(copyright);
+    if (window.sitePrivacy) {
+      var privacyLine = el('p');
+      privacyLine.appendChild(withText(el('a', null, { href: '#privatuma-politika', 'data-privacy': true }), window.sitePrivacy.linkText));
+      bottom.appendChild(privacyLine);
+    }
     if (labels.developedBy) bottom.appendChild(withText(el('p'), labels.developedBy));
 
     footer.appendChild(top);
@@ -435,6 +467,25 @@
     document.body.appendChild(dialog);
   }
 
+  function renderPrivacy(privacy) {
+    if (!privacy) return;
+    var dialog = el('dialog', 'promo privacy', { id: 'privacy-policy', 'aria-labelledby': 'privacy-title' });
+    var close = el('button', 'promo-close', { type: 'button', 'data-privacy-close': true });
+    withAttribute(close, 'aria-label', privacy.closeButton);
+    close.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    dialog.appendChild(close);
+    var body = el('div', 'privacy-body');
+    body.appendChild(withText(el('h2', null, { id: 'privacy-title' }), privacy.title));
+    if (privacy.updated) body.appendChild(withText(el('p', 'privacy-updated'), privacy.updated));
+    list(privacy.sections).forEach(function (part) {
+      body.appendChild(withText(el('h3'), part.heading));
+      list(part.paragraphs).forEach(function (p) { body.appendChild(withText(el('p'), p)); });
+    });
+    if (privacy.closeButton) body.appendChild(withText(el('button', 'btn btn-secondary', { type: 'button', 'data-privacy-close': true }), privacy.closeButton));
+    dialog.appendChild(body);
+    document.body.appendChild(dialog);
+  }
+
   /* ---------- build the page ---------- */
   function build() {
     var main = document.querySelector('#sections');
@@ -454,6 +505,7 @@
     renderHeader(info);
     renderFooter(info);
     renderPopup(window.sitePopup);
+    renderPrivacy(window.sitePrivacy);
     if (typeof window.initSite === 'function') window.initSite();
   }
 

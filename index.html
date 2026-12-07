@@ -12,6 +12,7 @@
     content/sections/*.js      one file per section (texts in LV, EN, RU)
     content/site.js            phones, email, address, social media, footer
     content/popup.js           "18 jaunas vietas" popup (can be turned off)
+    content/privacy.js         privacy policy (opened from the form and the footer)
     css/style.css              design: colours, fonts, spacing, layout
     js/render.js               builds the page from content/ (no need to edit)
     js/script.js               behaviour: menu, language switch, popup, form
@@ -24,7 +25,7 @@
     3. Add "news" to the list in content/sections.js where it should appear
 
   AFTER CHANGES
-    Raise the ?v= number below (e.g. ?v=17 -> ?v=18) in the <link> and all
+    Raise the ?v= number below (e.g. ?v=21 -> ?v=22) in the <link> and all
     <script> tags so visitors get the new version instead of a saved one.
   ======================================================================
 -->
@@ -33,9 +34,6 @@
   <!-- ===== PAGE SETTINGS & SEARCH ENGINE INFO (not visible on page) ===== -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- PAGAIDĀM: lapa paslēpta no meklētājiem (Google u.c.), kamēr cenas nav apstiprinātas.
-       Pirms oficiālās publicēšanas šo rindu IZDZĒST. -->
-  <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#f7f4ea">
   <meta name="description"
     content="Sociālās aprūpes centrs „Dižieres” nodrošina ilgstošas sociālās aprūpes un sociālās rehabilitācijas pakalpojumus senioriem un pilngadīgām personām, kurām vecuma, veselības stāvokļa vai funkcionālo traucējumu dēļ nepieciešams atbalsts ikdienā." data-i18n-content="intro">
@@ -49,7 +47,7 @@
   <link rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f6f3ea'/%3E%3Ccircle cx='16' cy='11' r='5' fill='%232f6a3c'/%3E%3Ccircle cx='10' cy='18' r='4.2' fill='%235d8f4a'/%3E%3Ccircle cx='22' cy='18' r='4.2' fill='%237eaa62'/%3E%3C/svg%3E">
   <!-- Design file. Raise ?v= number after editing css/style.css -->
-  <link rel="stylesheet" href="css/style.css?v=17">
+  <link rel="stylesheet" href="css/style.css?v=21">
   <script>document.documentElement.classList.add('js')</script>
   <!-- Business info for Google (name, phones, address, map location).
        Update here too if phone, email or address changes. -->
@@ -134,12 +132,13 @@
   <footer aria-labelledby="footer-title"></footer>
 
   <!-- ================= SCRIPTS (order matters) ================= -->
-  <script src="js/translations.js?v=17" defer></script>
-  <script src="content/site.js?v=17" defer></script>
-  <script src="content/popup.js?v=17" defer></script>
-  <script src="content/sections.js?v=17" defer></script>
-  <script src="js/script.js?v=17" defer></script>
-  <script src="js/render.js?v=17" defer></script>
+  <script src="js/translations.js?v=21" defer></script>
+  <script src="content/site.js?v=21" defer></script>
+  <script src="content/popup.js?v=21" defer></script>
+  <script src="content/privacy.js?v=21" defer></script>
+  <script src="content/sections.js?v=21" defer></script>
+  <script src="js/script.js?v=21" defer></script>
+  <script src="js/render.js?v=21" defer></script>
 </body>
 
 </html>
