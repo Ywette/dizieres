@@ -15,7 +15,8 @@ const siteTranslations = {
     openMenu: "Open menu",
     closeMenu: "Close menu",
     mainNav: "Main navigation",
-    promoClose: "Close"
+    promoClose: "Close",
+    logoAlt: "Dižieres Social Care Centre logo"
   },
   ru: {
     siteName: "Центр социального ухода «Дижиерес»",
@@ -28,6 +29,7 @@ const siteTranslations = {
     openMenu: "Открыть меню",
     closeMenu: "Закрыть меню",
     mainNav: "Главное меню",
-    promoClose: "Закрыть"
+    promoClose: "Закрыть",
+    logoAlt: "Логотип центра социального ухода «Дижиерес»"
   }
 };
