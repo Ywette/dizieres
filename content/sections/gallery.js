@@ -99,7 +99,7 @@ addSection({
     {
       image: "images/photos/svetku-mielasts.webp",
       width: 1200,
-      height: 1600,
+      height: 1103,
       alt: {
         lv: "Iemītnieki kopā svin Latvijas dzimšanas dienu pie svētku galda sociālās aprūpes centrā „Dižieres”",
         en: "Residents celebrating Latvia’s birthday together at a festive table at the Dižieres social care centre",
