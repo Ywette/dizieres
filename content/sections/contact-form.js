@@ -15,6 +15,7 @@
                  value "reservation" = "Rezervēt vietu" (opened by the reservation buttons);
                  value "general" hides the resident fields. Keep these two values.
      messages  - texts shown while sending, after success and after an error.
+     errors    - short error texts shown above a field that is filled in wrongly.
 
    TEXTS: every text has three languages side by side:
      { lv: "latviski", en: "in English", ru: "по-русски" }
@@ -204,6 +205,33 @@ addSection({
       lv: "Neizdevās nosūtīt ziņu. Lūdzu, mēģiniet vēlreiz vai zvaniet +371 20684222.",
       en: "The message could not be sent. Please try again or call +371 20684222.",
       ru: "Не удалось отправить сообщение. Попробуйте ещё раз или позвоните +371 20684222."
+    }
+  },
+  errors: {
+    required: {
+      lv: "Obligāts lauks",
+      en: "Required",
+      ru: "Обязательное поле"
+    },
+    name: {
+      lv: "Tikai burti",
+      en: "Letters only",
+      ru: "Только буквы"
+    },
+    phone: {
+      lv: "Tikai cipari",
+      en: "Numbers only",
+      ru: "Только цифры"
+    },
+    email: {
+      lv: "Nepareizs e-pasts",
+      en: "Invalid email",
+      ru: "Неверный e-mail"
+    },
+    age: {
+      lv: "Nepareizs vecums",
+      en: "Invalid age",
+      ru: "Неверный возраст"
     }
   }
 });

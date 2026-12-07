@@ -256,7 +256,7 @@
     'contact-form': function (s) {
       var parts = shell(s);
       var f = s.fields || {};
-      var form = el('form', 'form-card', { id: 'contact-form', action: 'https://api.web3forms.com/submit', method: 'POST', 'aria-labelledby': s.id + '-title' });
+      var form = el('form', 'form-card', { id: 'contact-form', action: 'https://api.web3forms.com/submit', method: 'POST', novalidate: true, 'aria-labelledby': s.id + '-title' });
       var web3 = s.web3forms || {};
       form.appendChild(el('input', null, { type: 'hidden', name: 'access_key', value: web3.accessKey }));
       form.appendChild(el('input', null, { type: 'hidden', name: 'subject', value: web3.subject }));
@@ -265,7 +265,11 @@
 
       function field(id, data, control) {
         var box = el('div', 'field');
-        box.appendChild(withText(el('label', null, { for: id }), (data || {}).label));
+        var head = el('div', 'field-head');
+        head.appendChild(withText(el('label', null, { for: id }), (data || {}).label));
+        head.appendChild(el('span', 'field-error', { id: id + '-error', 'aria-live': 'polite' }));
+        control.setAttribute('aria-describedby', id + '-error');
+        box.appendChild(head);
         if (data && data.placeholder) withAttribute(control, 'placeholder', data.placeholder);
         box.appendChild(control);
         return box;
@@ -304,6 +308,11 @@
         contactSent: text(messages.sent, 'contactSent').lv,
         contactFailed: text(messages.failed, 'contactFailed').lv
       };
+      var errors = s.errors || {};
+      ['required', 'name', 'phone', 'email', 'age'].forEach(function (name) {
+        var key = 'error' + name.charAt(0).toUpperCase() + name.slice(1);
+        window.siteContactMessages[key] = text(errors[name], key).lv;
+      });
       return parts.node;
     }
   };

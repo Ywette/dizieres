@@ -159,6 +159,8 @@ Common section settings:
 - In the topics list, keep the values `"reservation"` and `"general"`:
   - `"reservation"` is selected automatically by the "Brīvas vietas" and popup buttons.
   - `"general"` hides the extra resident fields.
+- Fields are checked before sending (letters in names, numbers in phone, valid email, age up to 120).
+  The short error texts are in `contact-form.js` → `errors`.
 - Emails sometimes land in spam. Mark them "Not spam" in the mailbox.
 
 ---

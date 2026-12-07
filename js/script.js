@@ -12,6 +12,13 @@ var headerInner = document.querySelector('.header-inner');
 
 // Burger menu: switch it on only when logo, phones, menu and language picker
 // do not fit in one row (works for any language and any number of menu items).
+// Text in the current language: EN/RU from siteTranslations, LV from the content files
+function uiText(key) {
+  var copy = siteLanguage !== 'lv' && typeof siteTranslations !== 'undefined' ? siteTranslations[siteLanguage] : null;
+  if (copy && copy[key]) return copy[key];
+  return (window.siteContactMessages || {})[key] || '';
+}
+
 function updateCompactHeader() {
   if (!headerInner) return;
   var root = document.documentElement;
@@ -86,6 +93,9 @@ if (languagePicker && typeof siteTranslations !== 'undefined') {
     });
     updateMenuLabel();
     updateCompactHeader();
+    document.querySelectorAll('.field-error[data-error]').forEach(function (error) {
+      error.textContent = uiText(error.dataset.error);
+    });
   }
 
   var savedLanguage;
@@ -149,11 +159,53 @@ if (contactForm) {
   });
 
   var contactStatus = document.querySelector('#contact-status');
-  // Texts come from content/sections/contact-form.js (messages)
-  var contactMessages = window.siteContactMessages || {};
-  function contactText(key) {
-    var copy = siteLanguage !== 'lv' && typeof siteTranslations !== 'undefined' ? siteTranslations[siteLanguage] : null;
-    return copy && copy[key] ? copy[key] : contactMessages[key];
+  // Texts come from content/sections/contact-form.js (messages, errors)
+  function contactText(key) { return uiText(key); }
+
+  // ---- Validation: error text appears above the field, on the right ----
+  var namePattern = /^[\p{L}][\p{L}\s'’.-]*$/u;
+  var fieldRules = {
+    'contact-name': { required: true, pattern: namePattern, error: 'errorName' },
+    'contact-phone': { pattern: /^\+?[\d\s()-]{7,20}$/, error: 'errorPhone' },
+    'contact-email': { required: true, pattern: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, error: 'errorEmail' },
+    'contact-resident': { pattern: namePattern, error: 'errorName' },
+    'contact-age': { pattern: /^\d{1,3}$/, max: 120, error: 'errorAge' },
+    'contact-message': { required: true }
+  };
+  function validateField(field) {
+    var rule = fieldRules[field.id];
+    if (!rule) return true;
+    var value = field.value.trim();
+    var errorKey = '';
+    if (!field.disabled && !field.matches(':disabled')) {
+      if (field.validity && field.validity.badInput) errorKey = rule.error;
+      else if (!value) errorKey = rule.required ? 'errorRequired' : '';
+      else if (rule.pattern && !rule.pattern.test(value)) errorKey = rule.error;
+      else if (rule.max && Number(value) > rule.max) errorKey = rule.error;
+    }
+    var error = document.getElementById(field.id + '-error');
+    field.classList.toggle('is-invalid', !!errorKey);
+    field.setAttribute('aria-invalid', errorKey ? 'true' : 'false');
+    if (error) {
+      error.textContent = errorKey ? uiText(errorKey) : '';
+      if (errorKey) error.dataset.error = errorKey; else delete error.dataset.error;
+    }
+    return !errorKey;
+  }
+  Object.keys(fieldRules).forEach(function (id) {
+    var field = document.getElementById(id);
+    if (!field) return;
+    field.addEventListener('blur', function () { if (field.value.trim()) validateField(field); });
+    field.addEventListener('input', function () { if (field.classList.contains('is-invalid')) validateField(field); });
+  });
+  function validateForm() {
+    var firstInvalid = null;
+    Object.keys(fieldRules).forEach(function (id) {
+      var field = document.getElementById(id);
+      if (field && !validateField(field) && !firstInvalid) firstInvalid = field;
+    });
+    if (firstInvalid) firstInvalid.focus();
+    return !firstInvalid;
   }
   function showContactStatus(key, state) {
     contactStatus.textContent = contactText(key);
@@ -168,6 +220,7 @@ if (contactForm) {
       payload[field.name] = field.value;
     });
     if (contactForm.querySelector('[name="botcheck"]').checked) return;
+    if (!validateForm()) return;
     function latvianText(element) {
       var items = typeof translatedContent !== 'undefined' ? translatedContent : [];
       for (var i = 0; i < items.length; i++) {
@@ -206,6 +259,14 @@ if (contactForm) {
     }).then(function () {
       contactForm.reset();
       updateResidentFields();
+      contactForm.querySelectorAll('.is-invalid').forEach(function (field) {
+        field.classList.remove('is-invalid');
+        field.setAttribute('aria-invalid', 'false');
+      });
+      contactForm.querySelectorAll('.field-error').forEach(function (error) {
+        error.textContent = '';
+        delete error.dataset.error;
+      });
       showContactStatus('contactSent', 'ok');
     }).catch(function () {
       showContactStatus('contactFailed', 'err');
