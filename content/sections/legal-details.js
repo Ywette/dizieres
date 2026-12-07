@@ -99,12 +99,12 @@ addSection({
           values: [{ lv: "SIA „IP17”", en: "SIA “IP17”", ru: "SIA «IP17»" }]
         },
         {
-          label: { lv: "Juridiskā adrese", en: "Legal address", ru: "Юридический адрес" },
-          values: [{ lv: "Bākas iela 1, Rīga, LV-1030, Latvija.", en: "Bākas iela 1, Riga, LV-1030, Latvia.", ru: "Bākas iela 1, Рига, LV-1030, Латвия." }]
-        },
-        {
           label: { lv: "Uzņēmuma reģistrācijas numurs", en: "Company registration number", ru: "Регистрационный номер предприятия" },
           values: ["40203713792"]
+        },
+        {
+          label: { lv: "Juridiskā adrese", en: "Legal address", ru: "Юридический адрес" },
+          values: [{ lv: "Bākas iela 1, Rīga, LV-1030, Latvija.", en: "Bākas iela 1, Riga, LV-1030, Latvia.", ru: "Bākas iela 1, Рига, LV-1030, Латвия." }]
         },
         {
           label: { lv: "VID struktūrvienības reģistrācijas numurs", en: "Structural unit registration number (State Revenue Service)", ru: "Регистрационный номер структурного подразделения (СГД)" },
@@ -112,11 +112,11 @@ addSection({
         },
         {
           label: {
-            lv: "Labklājības ministrijas Sociālo pakalpojumu sniedzēju reģistrācijas numurs",
+            lv: "Labklājības ministrijas Sociālo pakalpojumu sniedzēju reģistrācijas numurs un derīguma termiņš",
             en: "Register of Social Service Providers (Ministry of Welfare), registration number",
             ru: "Номер в Регистре поставщиков социальных услуг (Министерство благосостояния)"
           },
-          values: ["2051"]
+          values: ["Nr. 2051 (19.05.2026. līdz 19.05.2031.)"]
         },
         {
           label: { lv: "Reģistrācijas datums", en: "Registration date", ru: "Дата регистрации" },

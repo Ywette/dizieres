@@ -11,11 +11,10 @@ var siteSectionFiles = [
   'hero',
   'values',
   'about',
-  'gallery',
   'services',
   'prices',
   'additional-services',
   'comparison',
-  'contact-form',
-  'legal-details'
+  'gallery',
+  'contact-form'
 ];

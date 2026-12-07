@@ -340,8 +340,11 @@ footer a:focus-visible {outline:2px solid #75ca4f;outline-offset:3px;border-radi
 .footer-legal-list {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px clamp(24px,4vw,56px);margin:0}
 .footer-legal-list dt {margin:0 0 2px;font-size:13px;line-height:1.35;color:#f9efc6;opacity:.75}
 .footer-legal-list dd {margin:0;color:#f9efc6;overflow-wrap:anywhere}
+.footer-legal-list dd + dt {margin-top:12px}
+/* The last column stretches over the remaining space (desktop and tablet). */
+.footer-legal-list > div:last-child {grid-column:span 2}
 @media (max-width:900px) {.footer-legal-list {grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px) {.footer-legal-list {grid-template-columns:minmax(0,1fr);gap:12px}}
+@media (max-width:600px) {.footer-legal-list {grid-template-columns:minmax(0,1fr);gap:12px} .footer-legal-list > div:last-child {grid-column:auto}}
 @media (max-width:760px) {.footer-contacts {grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Mobile: two columns — left: address + email, right: phone + social media */
 @media (max-width:600px) {

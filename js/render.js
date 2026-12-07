@@ -515,11 +515,15 @@
       var legal = el('div', 'footer-legal');
       legal.appendChild(withText(el('h2', 'footer-heading'), labels.legal.title));
       var legalList = el('dl', 'footer-legal-list');
+      var row = null;
       list(labels.legal.items).forEach(function (item) {
-        var row = el('div');
+        // item.under: true stacks this row in the same column, under the previous one.
+        if (!item.under || !row) {
+          row = el('div');
+          legalList.appendChild(row);
+        }
         row.appendChild(withText(el('dt'), item.label));
         row.appendChild(withText(el('dd'), item.value));
-        legalList.appendChild(row);
       });
       legal.appendChild(legalList);
       top.appendChild(legal);
