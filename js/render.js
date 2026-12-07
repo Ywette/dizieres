@@ -218,6 +218,13 @@
           video.muted = true; // the attribute alone does not mute a video created by script
           figure.appendChild(withAttribute(video, 'aria-label', item.label || ''));
         } else {
+          // Blurred copy of the same photo fills the frame behind it (same file, downloaded once).
+          var backdrop = image(item);
+          backdrop.className = 'gallery-backdrop';
+          backdrop.alt = '';
+          backdrop.removeAttribute('data-i18n-alt');
+          backdrop.setAttribute('aria-hidden', 'true');
+          figure.appendChild(backdrop);
           figure.appendChild(image(item));
         }
         track.appendChild(figure);
