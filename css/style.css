@@ -99,8 +99,8 @@ nav a:not(.btn):hover,nav a[aria-current="page"] {color:var(--forest-deep);box-s
 .hero h1 {font-family:var(--serif);font-size:clamp(40px,4.6vw,60px);font-weight:500;letter-spacing:-1.2px;line-height:1.08;margin:0 0 18px;color:var(--forest-deep);text-wrap:balance}
 .hero .subtitle {margin:0 0 64px}
 .subtitle {font-family:var(--serif);color:#6d7364;font-size:clamp(22px,2.4vw,30px);line-height:1.35;margin:0 0 28px}
-.btn {appearance:none;border:1px solid transparent;background:var(--forest);color:#fff;border-radius:999px;padding:14px 22px;display:inline-flex;align-items:center;gap:10px;justify-content:center;font:600 16px/1 var(--sans);text-decoration:none;min-height:50px;cursor:pointer;transition:background .2s,transform .2s}
-.btn:hover {background:var(--forest-deep);transform:translateY(-1px)}
+.btn {appearance:none;border:1px solid transparent;background:#309622;color:#fff;border-radius:999px;padding:14px 22px;display:inline-flex;align-items:center;gap:10px;justify-content:center;font:600 16px/1 var(--sans);text-decoration:none;min-height:50px;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover {background:#26781b;transform:translateY(-1px)}
 .btn-secondary {background:transparent;color:var(--forest-deep);border-color:#648660}
 .btn-secondary:hover {background:#eaf2e6;color:var(--forest-deep)}
 .btns {display:flex;gap:12px;flex-wrap:wrap}
@@ -128,8 +128,8 @@ section.content {padding:78px 0}
 .value-card::before {content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#8fb47a,var(--forest));transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
 .value-card:hover {transform:translateY(-6px);box-shadow:var(--shadow);border-color:#cfdcc4}
 .value-card:hover::before {transform:scaleX(1)}
-.value-icon {display:grid;place-items:center;width:60px;height:60px;margin-bottom:28px;border-radius:18px;background:var(--sage);color:var(--forest-deep);transition:background .35s,color .35s}
-.value-card:hover .value-icon {background:var(--forest);color:var(--white)}
+.value-icon {display:grid;place-items:center;width:60px;height:60px;margin-bottom:28px;border-radius:18px;background:var(--forest);color:#fff7d6;transition:background .35s,color .35s}
+.value-card:hover .value-icon {background:#fff7d6;color:#67a756}
 .value-icon svg {width:36px;height:36px;stroke-width:1.4}
 .value-card h3 {margin:0 0 12px;font:500 clamp(22px,1.9vw,26px)/1.25 var(--serif);color:var(--forest-deep)}
 .value-card p {margin:0;color:var(--muted);line-height:1.65}
@@ -149,6 +149,7 @@ p {margin:0 0 16px}
 .lead {color:#4e5a50;max-width:680px}
 .soft-section {background:var(--paper-2);border-block:1px solid var(--border)}
 .about-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,4vw,48px);align-items:start}
+.about-text .lead {color:var(--ink)}
 .gallery-grid {columns:3 280px;column-gap:18px}
 .gallery-item {break-inside:avoid;margin:0 0 18px;overflow:hidden;border-radius:20px;background:var(--paper-2);box-shadow:0 1px 2px rgba(36,61,37,.06)}
 .gallery-item img,.gallery-item video {display:block;width:100%;height:auto}
@@ -159,8 +160,8 @@ p {margin:0 0 16px}
 .services-cta {margin-top:28px}
 .service-list {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,3.5vw,56px)}
 .service-item {display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;align-items:center;padding:26px 0 28px;border-top:1px solid var(--border)}
-.service-icon {display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--sage);color:var(--forest-deep);transition:background .3s,color .3s}
-.service-item:hover .service-icon {background:var(--forest);color:var(--white)}
+.service-icon {display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--forest);color:#fff7d6;transition:background .3s,color .3s}
+.service-item:hover .service-icon {background:#fff7d6;color:#67a756}
 .service-icon svg {width:30px;height:30px;stroke-width:1.5}
 .service-item:last-child:nth-child(odd) {grid-column:1 / -1}
 .service-item h3 {margin:2px 0 6px;font:600 18px/1.35 var(--sans);color:var(--forest-deep)}

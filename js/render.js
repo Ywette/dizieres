@@ -1,0 +1,451 @@
+/* ======================================================================
+   render.js — builds the page from the files in the content/ folder.
+   You normally do NOT need to edit this file: change texts, photos and
+   sections in content/ instead.
+
+   How it works:
+     1. loads every section file listed in content/sections.js (in order)
+     2. builds each section by its "type" (see RENDERERS below)
+     3. fills the top bar, header menu, footer and popup from content/site.js
+        and content/popup.js
+     4. starts the page behaviour (js/script.js -> initSite)
+   Every built section gets  data-section="<type>"  so it can be found.
+   ====================================================================== */
+(function () {
+  var version = (document.currentScript && document.currentScript.src.split('?')[1]) || '';
+  var LANGUAGES = ['en', 'ru'];
+  var keyCount = 0;
+  var sections = [];
+
+  window.addSection = function (section) { sections.push(section); };
+
+  /* ---------- icons (names used in content files) ---------- */
+  var LINE_ICONS = {
+    'leaf': '<path d="M5 19c0-8 5.5-13 15-14-.5 9.5-6 15-14 15"/><path d="M5 19c3-4 6.5-7 10-9"/>',
+    'heart-plus': '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M9.5 11.5h5M12 9v5"/>',
+    'home-heart': '<path d="M4 11l8-6.5 8 6.5"/><path d="M6 9.5V19h12V9.5"/><path d="M12 17s-2.6-1.6-2.6-3.3a1.3 1.3 0 0 1 2.6-.5 1.3 1.3 0 0 1 2.6.5C14.6 15.4 12 17 12 17z"/>',
+    'clock': '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    'bed': '<path d="M3 19V6"/><path d="M3 15h18v4"/><path d="M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="1.8"/>',
+    'utensils': '<path d="M6 3v6a2 2 0 0 0 4 0V3"/><path d="M8 3v18"/><path d="M18 21V3c-2.2 1.2-3.5 4-3.5 8H18"/>',
+    'medical': '<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8v8M8 12h8"/>',
+    'sprout': '<path d="M12 21v-9"/><path d="M12 12C12 8 9.5 5.5 5 5.5 5 9.5 7.5 12 12 12z"/><path d="M12 14.5c0-3.4 2.2-5.5 7-5.5 0 3.4-2.2 5.5-7 5.5z"/>',
+    'person': '<circle cx="12" cy="7.5" r="3.5"/><path d="M5 20.5a7 7 0 0 1 14 0"/>',
+    'sun': '<circle cx="12" cy="12" r="3.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>'
+  };
+  var FILLED_ICONS = {
+    phone: '<path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/>',
+    facebook: '<path fill="currentColor" d="M14.2 8.5V6.7c0-.8.5-1.2 1.3-1.2H17V3h-2.3C12.2 3 11 4.5 11 6.8v1.7H9v2.8h2V21h3.4v-9.7h2.4l.4-2.8h-2.8z"/>',
+    tiktok: '<path fill="currentColor" d="M14.6 3c.4 2.6 1.9 4.4 4.4 4.7v2.6a7.2 7.2 0 0 1-4.2-1.4v6.5a5.8 5.8 0 1 1-5.8-5.8c.3 0 .5 0 .8.1v2.7a3.1 3.1 0 1 0 2.2 3V3h2.6z"/>',
+    instagram: '<path fill="currentColor" fill-rule="evenodd" d="M8 3.5h8A4.5 4.5 0 0 1 20.5 8v8a4.5 4.5 0 0 1-4.5 4.5H8A4.5 4.5 0 0 1 3.5 16V8A4.5 4.5 0 0 1 8 3.5zm0 1.8A2.7 2.7 0 0 0 5.3 8v8A2.7 2.7 0 0 0 8 18.7h8A2.7 2.7 0 0 0 18.7 16V8A2.7 2.7 0 0 0 16 5.3H8zM12 8.2a3.8 3.8 0 1 1 0 7.6 3.8 3.8 0 0 1 0-7.6zm0 1.8a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm4.4-2.6a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1z"/>'
+  };
+  var SVG_START = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"';
+  function lineIcon(name) {
+    if (!LINE_ICONS[name]) console.warn('Unknown icon: ' + name);
+    return SVG_START + ' fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + (LINE_ICONS[name] || '') + '</svg>';
+  }
+  function filledIcon(name) { return SVG_START + '>' + (FILLED_ICONS[name] || '') + '</svg>'; }
+
+  /* ---------- texts in three languages ---------- */
+  // A text is either "plain" (same in every language) or { lv, en, ru }.
+  // Translated texts are registered in siteTranslations so the language switch works.
+  function text(value, fixedKey) {
+    if (value == null) return { lv: '' };
+    if (typeof value !== 'object') return { lv: String(value) };
+    var key = fixedKey || 'content' + (++keyCount);
+    LANGUAGES.forEach(function (language) {
+      siteTranslations[language][key] = value[language] != null ? value[language] : value.lv;
+    });
+    return { lv: value.lv != null ? value.lv : '', key: key };
+  }
+
+  /* ---------- small helpers to create elements ---------- */
+  function el(tag, className, attributes) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (attributes) {
+      Object.keys(attributes).forEach(function (name) {
+        var value = attributes[name];
+        if (value == null || value === false) return;
+        node.setAttribute(name, value === true ? '' : value);
+      });
+    }
+    return node;
+  }
+  function withText(node, value) {
+    var t = text(value);
+    node.textContent = t.lv;
+    if (t.key) node.setAttribute('data-i18n', t.key);
+    return node;
+  }
+  function withAttribute(node, attribute, value) {
+    var t = text(value);
+    node.setAttribute(attribute, t.lv);
+    if (t.key) node.setAttribute('data-i18n-' + attribute, t.key);
+    return node;
+  }
+  function withHtml(node, html) { node.innerHTML = html; return node; }
+  function list(value) { return Array.isArray(value) ? value : (value == null ? [] : [value]); }
+  function telLink(phone) { return 'tel:' + String(phone).replace(/[^\d+]/g, ''); }
+  function shortPhone(phone) { return String(phone).replace(/^\+371\s*/, ''); }
+
+  function button(data, extraClass) {
+    var className = 'btn' + (data.style === 'secondary' ? ' btn-secondary' : '') + (extraClass ? ' ' + extraClass : '');
+    return withText(el('a', className, { href: data.link, 'data-reservation': data.reservation || null }), data.text);
+  }
+  function image(data, options) {
+    var lazy = !(options && options.priority);
+    var img = el('img', null, {
+      src: data.src || data.image,
+      width: data.width,
+      height: data.height,
+      loading: lazy ? 'lazy' : null,
+      decoding: lazy ? 'async' : null,
+      fetchpriority: lazy ? null : 'high'
+    });
+    return withAttribute(img, 'alt', data.alt || '');
+  }
+  function sectionHeader(section, titleId, extraClass) {
+    var header = el('div', 'section-header' + (extraClass ? ' ' + extraClass : ''));
+    if (section.eyebrow) header.appendChild(withText(el('p', 'eyebrow'), section.eyebrow));
+    header.appendChild(withText(el('h2', null, { id: titleId }), section.title));
+    if (section.lead) header.appendChild(withText(el('p', 'lead'), section.lead));
+    return header;
+  }
+  // Standard section: <section class="content"> + container + header
+  function shell(section, extraClass) {
+    var node = el('section', 'content' + (section.soft ? ' soft-section' : '') + (extraClass ? ' ' + extraClass : ''), {
+      id: section.id,
+      'aria-labelledby': section.id + '-title'
+    });
+    var container = el('div', 'container');
+    container.appendChild(sectionHeader(section, section.id + '-title'));
+    node.appendChild(container);
+    return { node: node, body: container };
+  }
+
+  /* ---------- RENDERERS: one per section "type" ---------- */
+  var RENDERERS = {
+    'hero': function (s) {
+      var wrap = el('div', 'container hero', { id: s.id });
+      var grid = el('div', 'hero-grid');
+      var copy = el('div', 'hero-copy');
+      copy.appendChild(withText(el('h1'), s.title));
+      if (s.subtitle) copy.appendChild(withText(el('p', 'subtitle'), s.subtitle));
+      if (s.buttons && s.buttons.length) {
+        var buttons = el('div', 'btns');
+        s.buttons.forEach(function (b) { buttons.appendChild(button(b)); });
+        copy.appendChild(buttons);
+      }
+      grid.appendChild(copy);
+      if (s.image) {
+        var figure = el('figure', 'photo-slot hero-photo');
+        figure.appendChild(image(s.image, { priority: true }));
+        grid.appendChild(figure);
+      }
+      wrap.appendChild(grid);
+      return wrap;
+    },
+
+    'cards': function (s) {
+      var node = el('section', 'values' + (s.soft ? ' soft-section' : ''), { id: s.id, 'aria-labelledby': s.id + '-title' });
+      var container = el('div', 'container');
+      container.appendChild(sectionHeader(s, s.id + '-title', 'values-heading'));
+      var grid = el('ul', 'values-grid');
+      list(s.items).forEach(function (item) {
+        var card = el('li', 'value-card');
+        if (item.icon) card.appendChild(withHtml(el('span', 'value-icon'), lineIcon(item.icon)));
+        card.appendChild(withText(el('h3'), item.title));
+        if (item.text) card.appendChild(withText(el('p'), item.text));
+        grid.appendChild(card);
+      });
+      container.appendChild(grid);
+      node.appendChild(container);
+      return node;
+    },
+
+    'text-image': function (s) {
+      var parts = shell(s);
+      var grid = el('div', 'about-grid');
+      var textBox = el('div', 'about-text');
+      list(s.paragraphs).forEach(function (paragraph, index) {
+        textBox.appendChild(withText(el('p', index === 0 ? 'lead' : null), paragraph));
+      });
+      grid.appendChild(textBox);
+      if (s.image) {
+        var figure = el('figure', 'photo-slot about-photo');
+        figure.appendChild(image(s.image));
+        grid.appendChild(figure);
+      }
+      parts.body.appendChild(grid);
+      return parts.node;
+    },
+
+    'gallery': function (s) {
+      var parts = shell(s);
+      var grid = el('div', 'gallery-grid');
+      list(s.items).forEach(function (item) {
+        var figure = el('figure', 'gallery-item');
+        if (item.video) {
+          var video = el('video', null, { src: item.video + '#t=0.1', controls: true, muted: true, playsinline: true, preload: 'metadata' });
+          video.muted = true; // the attribute alone does not mute a video created by script
+          figure.appendChild(withAttribute(video, 'aria-label', item.label || ''));
+        } else {
+          figure.appendChild(image(item));
+        }
+        grid.appendChild(figure);
+      });
+      parts.body.appendChild(grid);
+      return parts.node;
+    },
+
+    'icon-list': function (s) {
+      var parts = shell(s, 'services');
+      var ul = el('ul', 'service-list');
+      list(s.items).forEach(function (item) {
+        var li = el('li', 'service-item');
+        li.appendChild(withHtml(el('span', 'service-icon'), lineIcon(item.icon)));
+        li.appendChild(withText(el('p'), item.text));
+        ul.appendChild(li);
+      });
+      parts.body.appendChild(ul);
+      if (s.button) parts.body.appendChild(button(s.button, 'services-cta'));
+      return parts.node;
+    },
+
+    'price-cards': function (s) {
+      var parts = shell(s);
+      var grid = el('div', 'price-grid');
+      list(s.cards).forEach(function (card) {
+        var article = el('article', 'price');
+        article.appendChild(withText(el('h3'), card.title));
+        list(card.paragraphs).forEach(function (p) { article.appendChild(withText(el('p'), p)); });
+        if (card.list && card.list.length) {
+          var ul = el('ul');
+          card.list.forEach(function (item) { ul.appendChild(withText(el('li'), item)); });
+          article.appendChild(ul);
+        }
+        grid.appendChild(article);
+      });
+      parts.body.appendChild(grid);
+      return parts.node;
+    },
+
+    'table': function (s) {
+      var parts = shell(s);
+      var wrap = el('div', 'table-wrap', { role: 'region', 'aria-labelledby': s.id + '-title', tabindex: '0' });
+      var table = el('table');
+      var headRow = el('tr');
+      list(s.columns).forEach(function (column) { headRow.appendChild(withText(el('th', null, { scope: 'col' }), column)); });
+      var thead = el('thead');
+      thead.appendChild(headRow);
+      var tbody = el('tbody');
+      list(s.rows).forEach(function (row) {
+        var tr = el('tr');
+        row.forEach(function (cell, index) {
+          tr.appendChild(withText(index === 0 ? el('th', null, { scope: 'row' }) : el('td'), cell));
+        });
+        tbody.appendChild(tr);
+      });
+      table.appendChild(thead);
+      table.appendChild(tbody);
+      wrap.appendChild(table);
+      parts.body.appendChild(wrap);
+      return parts.node;
+    },
+
+    'contact-form': function (s) {
+      var parts = shell(s);
+      var f = s.fields || {};
+      var form = el('form', 'form-card', { id: 'contact-form', action: 'https://api.web3forms.com/submit', method: 'POST', 'aria-labelledby': s.id + '-title' });
+      var web3 = s.web3forms || {};
+      form.appendChild(el('input', null, { type: 'hidden', name: 'access_key', value: web3.accessKey }));
+      form.appendChild(el('input', null, { type: 'hidden', name: 'subject', value: web3.subject }));
+      form.appendChild(el('input', null, { type: 'hidden', name: 'from_name', value: web3.fromName }));
+      form.appendChild(el('input', 'form-trap', { type: 'checkbox', name: 'botcheck', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true' }));
+
+      function field(id, data, control) {
+        var box = el('div', 'field');
+        box.appendChild(withText(el('label', null, { for: id }), (data || {}).label));
+        if (data && data.placeholder) withAttribute(control, 'placeholder', data.placeholder);
+        box.appendChild(control);
+        return box;
+      }
+      var grid = el('div', 'form-grid');
+      var pair = el('div', 'form-pair');
+      pair.appendChild(field('contact-name', f.name, el('input', null, { id: 'contact-name', name: 'name', autocomplete: 'name', required: true, maxlength: '120' })));
+      pair.appendChild(field('contact-phone', f.phone, el('input', null, { id: 'contact-phone', name: 'phone', type: 'tel', autocomplete: 'tel', maxlength: '40' })));
+      grid.appendChild(pair);
+      grid.appendChild(field('contact-email', f.email, el('input', null, { id: 'contact-email', name: 'email', type: 'email', autocomplete: 'email', required: true, maxlength: '254' })));
+
+      var select = el('select', null, { id: 'contact-care', name: 'care' });
+      select.appendChild(withText(el('option', null, { value: '' }), (f.topic || {}).placeholder));
+      list(s.topics).forEach(function (topic) { select.appendChild(withText(el('option', null, { value: topic.value }), topic.text)); });
+      grid.appendChild(field('contact-care', { label: (f.topic || {}).label }, select));
+
+      var resident = el('fieldset', 'form-pair resident-fields', { id: 'resident-fields', disabled: true, hidden: true });
+      resident.appendChild(field('contact-resident', f.resident, el('input', null, { id: 'contact-resident', name: 'resident', maxlength: '120' })));
+      resident.appendChild(field('contact-age', f.age, el('input', null, { id: 'contact-age', name: 'age', type: 'number', min: '0', step: '1', inputmode: 'numeric' })));
+      resident.appendChild(field('contact-relationship', f.relationship, el('input', null, { id: 'contact-relationship', name: 'relationship', maxlength: '120' })));
+      resident.appendChild(field('contact-arrival', f.arrival, el('input', null, { id: 'contact-arrival', name: 'arrival', type: 'date' })));
+      grid.appendChild(resident);
+      grid.appendChild(field('contact-message', f.message, el('textarea', null, { id: 'contact-message', name: 'message', rows: '3', required: true, maxlength: '1200' })));
+      form.appendChild(grid);
+
+      var send = el('button', 'btn', { type: 'submit' });
+      send.appendChild(withText(el('span'), s.sendButton));
+      form.appendChild(send);
+      form.appendChild(el('p', 'form-status', { id: 'contact-status', role: 'status', 'aria-live': 'polite' }));
+      parts.body.appendChild(form);
+
+      // status messages used by js/script.js
+      var messages = s.messages || {};
+      window.siteContactMessages = {
+        contactSending: text(messages.sending, 'contactSending').lv,
+        contactSent: text(messages.sent, 'contactSent').lv,
+        contactFailed: text(messages.failed, 'contactFailed').lv
+      };
+      return parts.node;
+    }
+  };
+
+  /* ---------- shared parts: top bar, header, footer, popup ---------- */
+  function renderTopbar(info) {
+    var phones = document.querySelector('.topbar-phones');
+    if (phones) {
+      phones.innerHTML = filledIcon('phone');
+      list(info.phones).forEach(function (phone, index) {
+        if (index > 0) phones.appendChild(withText(el('span', 'topbar-sep', { 'aria-hidden': 'true' }), '|'));
+        phones.appendChild(withText(el('a', index > 0 ? 'topbar-phone-2' : null, { href: telLink(phone) }), phone));
+      });
+    }
+    var social = document.querySelector('.social');
+    if (social) {
+      list(info.social).forEach(function (item) {
+        var li = el('li');
+        var link = el('a', null, { href: item.link, target: '_blank', rel: 'noopener noreferrer', 'aria-label': item.name });
+        link.innerHTML = filledIcon(item.icon);
+        li.appendChild(link);
+        social.appendChild(li);
+      });
+    }
+  }
+
+  function renderHeader(info) {
+    var phones = document.querySelector('.header-phones');
+    if (phones) {
+      list(info.phones).forEach(function (phone) {
+        var link = el('a', null, { href: telLink(phone), 'aria-label': phone });
+        link.innerHTML = filledIcon('phone');
+        link.appendChild(document.createTextNode(shortPhone(phone)));
+        phones.appendChild(link);
+      });
+    }
+    var nav = document.querySelector('#galvena-izvelne');
+    if (nav) {
+      sections.forEach(function (section) {
+        if (section.menu && section.id) nav.appendChild(withText(el('a', null, { href: '#' + section.id }), section.menu));
+      });
+      if (info.reservationButton) {
+        nav.appendChild(withText(el('a', 'btn reservation-nav', { href: info.reservationButton.link, 'data-reservation': true }), info.reservationButton.text));
+      }
+    }
+  }
+
+  function renderFooter(info) {
+    var footer = document.querySelector('footer');
+    if (!footer) return;
+    var labels = info.footer || {};
+    var top = el('div', 'container footer-grid');
+    top.appendChild(withText(el('p', 'footer-name', { id: 'footer-title' }), info.name));
+    var contacts = el('address', 'footer-contacts');
+
+    var addressBox = el('div');
+    addressBox.appendChild(withText(el('h2', 'footer-heading'), labels.addressTitle));
+    var map = el('a', null, { href: (info.address || {}).mapLink, target: '_blank', rel: 'noopener noreferrer' });
+    list((info.address || {}).lines).forEach(function (line, index) {
+      if (index > 0) map.appendChild(el('br'));
+      map.appendChild(withText(el('span'), line));
+    });
+    addressBox.appendChild(map);
+    contacts.appendChild(addressBox);
+
+    var phoneBox = el('div');
+    phoneBox.appendChild(withText(el('h2', 'footer-heading'), labels.phoneTitle));
+    list(info.phones).forEach(function (phone) { phoneBox.appendChild(withText(el('a', null, { href: telLink(phone) }), phone)); });
+    contacts.appendChild(phoneBox);
+
+    var emailBox = el('div');
+    emailBox.appendChild(withText(el('h2', 'footer-heading'), labels.emailTitle));
+    emailBox.appendChild(withText(el('a', null, { href: 'mailto:' + info.email }), info.email));
+    contacts.appendChild(emailBox);
+    top.appendChild(contacts);
+
+    var bottom = el('div', 'container footer-bottom');
+    var copyright = el('p');
+    copyright.appendChild(document.createTextNode('© ' + (labels.copyrightYear || '') + ' '));
+    copyright.appendChild(withText(el('span'), info.name));
+    bottom.appendChild(copyright);
+    if (labels.developedBy) bottom.appendChild(withText(el('p'), labels.developedBy));
+
+    footer.appendChild(top);
+    footer.appendChild(bottom);
+  }
+
+  function renderPopup(popup) {
+    if (!popup || !popup.show) return;
+    var dialog = el('dialog', 'promo', { id: 'reservation-promo', 'aria-labelledby': 'rezervacija-title', 'data-delay': Math.round((popup.delaySeconds || 0) * 1000) });
+    var close = el('button', 'promo-close', { type: 'button', 'aria-label': 'Aizvērt', 'data-i18n-aria-label': 'promoClose', 'data-promo-close': true });
+    close.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    dialog.appendChild(close);
+    var card = el('div', 'reservation-card');
+    if (popup.eyebrow) card.appendChild(withText(el('p', 'eyebrow'), popup.eyebrow));
+    if (popup.intro) card.appendChild(withText(el('p', 'reservation-intro'), popup.intro));
+    card.appendChild(withText(el('h2', null, { id: 'rezervacija-title' }), popup.title));
+    list(popup.paragraphs).forEach(function (p) { card.appendChild(withText(el('p'), p)); });
+    var actions = el('div', 'promo-actions');
+    if (popup.closeButton) actions.appendChild(withText(el('button', 'btn btn-secondary', { type: 'button', 'data-promo-close': true }), popup.closeButton));
+    if (popup.actionButton) actions.appendChild(withText(el('a', 'btn', { href: popup.actionButton.link, 'data-reservation': true }), popup.actionButton.text));
+    card.appendChild(actions);
+    if (popup.note) card.appendChild(withText(el('p', 'reservation-note'), popup.note));
+    dialog.appendChild(card);
+    document.body.appendChild(dialog);
+  }
+
+  /* ---------- build the page ---------- */
+  function build() {
+    var main = document.querySelector('#sections');
+    sections.forEach(function (section) {
+      var renderer = RENDERERS[section.type];
+      if (!renderer) { console.warn('Unknown section type: ' + section.type); return; }
+      try {
+        var node = renderer(section);
+        node.setAttribute('data-section', section.type);
+        main.appendChild(node);
+      } catch (error) {
+        console.error('Section "' + (section.id || section.type) + '" could not be built:', error);
+      }
+    });
+    var info = window.siteInfo || {};
+    renderTopbar(info);
+    renderHeader(info);
+    renderFooter(info);
+    renderPopup(window.sitePopup);
+    if (typeof window.initSite === 'function') window.initSite();
+  }
+
+  /* ---------- load section files in the order of content/sections.js ---------- */
+  var files = window.siteSectionFiles || [];
+  var remaining = files.length;
+  if (!remaining) { build(); return; }
+  files.forEach(function (name) {
+    var script = document.createElement('script');
+    script.src = 'content/sections/' + name + '.js' + (version ? '?' + version : '');
+    script.async = false; // keep the order of the list
+    script.onload = script.onerror = function (event) {
+      if (event.type === 'error') console.error('Section file not found: content/sections/' + name + '.js');
+      remaining -= 1;
+      if (remaining === 0) build();
+    };
+    document.body.appendChild(script);
+  });
+})();

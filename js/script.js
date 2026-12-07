@@ -1,5 +1,10 @@
+/* ======================================================================
+   script.js — page behaviour: language switch, mobile menu, contact
+   form sending, popup. Started by js/render.js after the page is built.
+   ====================================================================== */
 document.documentElement.classList.add('js');
 
+window.initSite = function initSite() {
 var menuToggle = document.querySelector('.menu-toggle');
 var siteHeader = document.querySelector('header');
 var siteTopbar = document.querySelector('.topbar');
@@ -121,11 +126,8 @@ if (contactForm) {
   });
 
   var contactStatus = document.querySelector('#contact-status');
-  var contactMessages = {
-    contactSending: 'Sūta…',
-    contactSent: 'Paldies! Jūsu ziņa ir nosūtīta. Sazināsimies ar jums tuvākajā laikā.',
-    contactFailed: 'Neizdevās nosūtīt ziņu. Lūdzu, mēģiniet vēlreiz vai zvaniet +371 20684222.'
-  };
+  // Texts come from content/sections/contact-form.js (messages)
+  var contactMessages = window.siteContactMessages || {};
   function contactText(key) {
     var copy = siteLanguage !== 'lv' && typeof siteTranslations !== 'undefined' ? siteTranslations[siteLanguage] : null;
     return copy && copy[key] ? copy[key] : contactMessages[key];
@@ -252,6 +254,7 @@ if (reservationPromo && typeof reservationPromo.showModal === 'function') {
   if (!promoSeen) {
     window.setTimeout(function () {
       if (!document.querySelector('dialog[open]')) reservationPromo.showModal();
-    }, 1500);
+    }, Number(reservationPromo.dataset.delay) || 0);
   }
 }
+};
