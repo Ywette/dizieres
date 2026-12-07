@@ -48,7 +48,7 @@ var sitePopup = {
   // Button that opens the contact form with "Rezervēt vietu" selected
   actionButton: {
     text: {
-      lv: "Piesakieties vietas rezervācijai",
+      lv: "Pieteikties vietas rezervācijai",
       en: "Request a reservation",
       ru: "Подать заявку на бронирование места"
     },
