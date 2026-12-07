@@ -150,18 +150,28 @@ p {margin:0 0 16px}
 .soft-section {background:var(--paper-2);border-block:1px solid var(--border)}
 .about-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,4vw,48px);align-items:start}
 .about-text .lead {color:var(--ink)}
-/* Columns are filled by js/render.js in zigzag order (next photo into the shortest column). */
-.gallery-grid {display:flex;align-items:flex-start;gap:18px}
-.gallery-column {flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:18px}
-.gallery-item {margin:0;overflow:hidden;border-radius:20px;background:var(--paper-2);box-shadow:0 1px 2px rgba(36,61,37,.06)}
-.gallery-item img,.gallery-item video {display:block;width:100%;height:auto}
-.gallery-item img {transition:transform .5s ease}
-.gallery-item:hover img {transform:scale(1.03)}
-@media (prefers-reduced-motion:reduce) {.gallery-item img {transition:none}.gallery-item:hover img {transform:none}}
-/* Phones: gallery in 2 smaller columns instead of 1 full-width column */
+/* Gallery slider: one photo at a time, moved with the arrows or by swiping.
+   Each photo is shown whole (not cropped) inside a frame of fixed height. */
+.gallery {position:relative}
+.gallery-track {display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:20px;background:var(--paper-2);box-shadow:0 1px 2px rgba(36,61,37,.06)}
+.gallery-track::-webkit-scrollbar {display:none}
+.gallery-track:focus-visible {outline:2px solid var(--forest);outline-offset:3px}
+.gallery-item {flex:0 0 100%;height:clamp(300px,min(46vw,70vh),540px);margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+.gallery-item img,.gallery-item video {display:block;width:100%;height:100%;object-fit:contain}
+.gallery-arrow {position:absolute;top:50%;z-index:1;display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid var(--border);border-radius:50%;background:rgba(255,255,255,.94);color:var(--forest-deep);box-shadow:var(--shadow);cursor:pointer;transform:translateY(-50%);transition:opacity .2s,background .2s}
+.gallery-arrow svg {width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2}
+.gallery-arrow:hover {background:#fff7d6}
+.gallery-arrow:focus-visible {outline:2px solid var(--forest);outline-offset:2px}
+.gallery-arrow:disabled {opacity:0;pointer-events:none}
+.gallery-arrow--prev {left:14px}
+.gallery-arrow--next {right:14px}
+/* Phones: lower frame, smaller arrows */
 @media (max-width:600px) {
-  .gallery-grid,.gallery-column {gap:10px}
-  .gallery-item {border-radius:14px}
+  .gallery-track {border-radius:14px}
+  .gallery-item {height:min(110vw,420px)}
+  .gallery-arrow {width:40px;height:40px}
+  .gallery-arrow--prev {left:8px}
+  .gallery-arrow--next {right:8px}
 }
 
 .services-cta {margin-top:28px}

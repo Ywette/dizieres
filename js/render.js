@@ -33,7 +33,9 @@
     'pin': '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/>',
     'mail': '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/>',
     'document': '<path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z"/><path d="M14 3.5V7.5h4"/><path d="M9.5 12h5M9.5 15.5h5"/>',
-    'sun': '<circle cx="12" cy="12" r="3.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>'
+    'sun': '<circle cx="12" cy="12" r="3.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
+    'chevron-left': '<path d="M14.5 5.5L8 12l6.5 6.5"/>',
+    'chevron-right': '<path d="M9.5 5.5L16 12l-6.5 6.5"/>'
   };
   var FILLED_ICONS = {
     phone: '<path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/>',
@@ -214,48 +216,47 @@
 
     'gallery': function (s) {
       var parts = shell(s);
-      var grid = el('div', 'gallery-grid');
-      // Each tile knows its shape (height / width) so it can be placed before it has loaded.
-      var tiles = list(s.items).map(function (item) {
+      // Slider: one photo at a time in a row that scrolls sideways.
+      // Arrows move it by one photo; on phones it can also be swiped.
+      var gallery = el('div', 'gallery');
+      var track = withAttribute(el('div', 'gallery-track', { tabindex: '0', role: 'region' }), 'aria-label', s.title);
+      list(s.items).forEach(function (item) {
         var figure = el('figure', 'gallery-item');
-        var tile = { node: figure, shape: item.width && item.height ? item.height / item.width : 9 / 16 };
         if (item.video) {
           var video = el('video', null, { src: item.video + '#t=0.1', controls: true, muted: true, playsinline: true, preload: 'metadata' });
           video.muted = true; // the attribute alone does not mute a video created by script
-          video.addEventListener('loadedmetadata', function () {
-            if (!video.videoWidth) return;
-            tile.shape = video.videoHeight / video.videoWidth;
-            arrange();
-          }, { once: true });
           figure.appendChild(withAttribute(video, 'aria-label', item.label || ''));
         } else {
-          figure.appendChild(image(item, { sizes: '(max-width:900px) 50vw, 360px' }));
+          figure.appendChild(image(item, { sizes: '(max-width:1150px) 100vw, 1120px' }));
         }
-        return tile;
+        track.appendChild(figure);
       });
-      // Zigzag order: every next photo goes into the currently shortest column,
-      // so the list order (1, 2, 3 …) reads left-right and top-down.
-      // 2 columns up to 900px wide screens, 3 columns above.
-      var twoColumns = window.matchMedia('(max-width:900px)');
-      function arrange() {
-        var count = twoColumns.matches ? 2 : 3;
-        var columns = [];
-        var heights = [];
-        grid.textContent = '';
-        for (var i = 0; i < count; i++) {
-          columns.push(grid.appendChild(el('div', 'gallery-column')));
-          heights.push(0);
-        }
-        tiles.forEach(function (tile) {
-          var shortest = heights.indexOf(Math.min.apply(null, heights));
-          columns[shortest].appendChild(tile.node);
-          heights[shortest] += tile.shape + 0.06; // + the gap below each tile
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      function arrow(direction, label) {
+        var button = withAttribute(el('button', 'gallery-arrow gallery-arrow--' + direction, { type: 'button' }), 'aria-label', label);
+        button.innerHTML = lineIcon(direction === 'prev' ? 'chevron-left' : 'chevron-right');
+        button.addEventListener('click', function () {
+          var step = track.clientWidth * (direction === 'prev' ? -1 : 1);
+          track.scrollBy({ left: step, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
         });
+        return button;
       }
-      arrange();
-      if (twoColumns.addEventListener) twoColumns.addEventListener('change', arrange);
-      else if (twoColumns.addListener) twoColumns.addListener(arrange);
-      parts.body.appendChild(grid);
+      var prev = arrow('prev', { lv: 'Iepriekšējie attēli', en: 'Previous photos', ru: 'Предыдущие фото' });
+      var next = arrow('next', { lv: 'Nākamie attēli', en: 'Next photos', ru: 'Следующие фото' });
+      // Hide an arrow when the row is already at that end.
+      function updateArrows() {
+        var max = track.scrollWidth - track.clientWidth - 2;
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft >= max;
+      }
+      track.addEventListener('scroll', updateArrows, { passive: true });
+      window.addEventListener('resize', updateArrows);
+      window.addEventListener('load', updateArrows);
+      setTimeout(updateArrows, 0);
+      gallery.appendChild(prev);
+      gallery.appendChild(track);
+      gallery.appendChild(next);
+      parts.body.appendChild(gallery);
       return parts.node;
     },
 
