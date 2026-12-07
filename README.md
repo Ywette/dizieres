@@ -27,6 +27,7 @@ content/                   ALL PAGE CONTENT. This is where you edit.
     additional-services.js   Short-term stay
     comparison.js            "Pakalpojumu salīdzinājums" table
     contact-form.js          Contact form texts and settings
+    legal-details.js         "Juridiskā informācija un rekvizīti" (legal details, not in the menu)
 css/style.css              Design: colours, fonts, spacing
 js/render.js               Builds the page from content/ (do not edit)
 js/script.js               Behaviour: menu, language switch, popup, form sending (do not edit)
@@ -139,6 +140,7 @@ When you create a new section, copy a file of the type you need.
 | `price-cards` | Cards with a title, paragraphs and bullet points | `prices.js` |
 | `table` | Table, first column is the row name | `comparison.js` |
 | `contact-form` | Contact form (use only once) | `contact-form.js` |
+| `details` | Cards with label + value lines (legal details, contacts) | `legal-details.js` |
 
 Common section settings:
 - `id`: the section's address in links, for example `"#cenas"`. It must be unique.
@@ -148,7 +150,7 @@ Common section settings:
 - `title`: the section title.
 
 **Available icons** (for `cards` and `icon-list`):
-`leaf`, `heart-plus`, `home-heart`, `clock`, `bed`, `utensils`, `medical`, `sprout`, `person`, `sun`.
+`leaf`, `heart-plus`, `home-heart`, `clock`, `bed`, `utensils`, `medical`, `sprout`, `person`, `sun`, `pin`, `mail`, `document`.
 **Social media icons** (for `site.js`): `facebook`, `tiktok`, `instagram`.
 
 ---

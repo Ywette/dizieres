@@ -30,6 +30,9 @@
     'medical': '<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8v8M8 12h8"/>',
     'sprout': '<path d="M12 21v-9"/><path d="M12 12C12 8 9.5 5.5 5 5.5 5 9.5 7.5 12 12 12z"/><path d="M12 14.5c0-3.4 2.2-5.5 7-5.5 0 3.4-2.2 5.5-7 5.5z"/>',
     'person': '<circle cx="12" cy="7.5" r="3.5"/><path d="M5 20.5a7 7 0 0 1 14 0"/>',
+    'pin': '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/>',
+    'mail': '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/>',
+    'document': '<path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5z"/><path d="M14 3.5V7.5h4"/><path d="M9.5 12h5M9.5 15.5h5"/>',
     'sun': '<circle cx="12" cy="12" r="3.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>'
   };
   var FILLED_ICONS = {
@@ -273,6 +276,56 @@
       return parts.node;
     },
 
+    'details': function (s) {
+      var parts = shell(s, 'details');
+      if (s.intro) {
+        var intro = el('div', 'details-intro');
+        if (s.intro.name) intro.appendChild(withText(el('p', 'details-name'), s.intro.name));
+        if (s.intro.status) intro.appendChild(withText(el('p', 'details-status'), s.intro.status));
+        if (s.intro.serviceLabel) intro.appendChild(withText(el('p', 'details-label'), s.intro.serviceLabel));
+        if (s.intro.service) intro.appendChild(withText(el('p', 'details-service'), s.intro.service));
+        parts.body.appendChild(intro);
+      }
+      var grid = el('div', 'details-grid');
+      list(s.cards).forEach(function (card) {
+        var box = el('div', 'details-card' + (card.wide ? ' details-card--wide' : '') + (card.table ? ' details-card--table' : ''));
+        var head = el('h3', 'details-card-title');
+        if (card.icon) head.appendChild(withHtml(el('span', 'details-icon'), lineIcon(card.icon)));
+        head.appendChild(withText(el('span'), card.title));
+        box.appendChild(head);
+        var rows = el('dl', 'details-list');
+        list(card.items).forEach(function (item) {
+          var row = el('div', 'details-item');
+          row.appendChild(withText(el('dt'), item.label));
+          var value = el('dd');
+          // item.link (e.g. Google Maps) makes the whole group one clickable link, item.icon puts an icon in front of it.
+          var target = value;
+          if (item.link) {
+            target = el('span', 'details-place-lines');
+            var place = el('a', 'details-place', { href: item.link, target: '_blank', rel: 'noopener noreferrer' });
+            if (item.icon) place.appendChild(withHtml(el('span', 'details-icon'), lineIcon(item.icon)));
+            place.appendChild(target);
+            value.appendChild(place);
+          }
+          list(item.values).forEach(function (line) {
+            var isLine = line && typeof line === 'object' && 'text' in line;
+            var data = isLine ? line : { text: line };
+            var className = 'details-value' + (data.strong ? ' is-strong' : '') + (data.link ? ' is-link' : '') + (data.note ? ' is-note' : '');
+            var node = el('span', className);
+            if (data.link) node.appendChild(withText(el('a', null, { href: data.link }), data.text));
+            else withText(node, data.text);
+            target.appendChild(node);
+          });
+          row.appendChild(value);
+          rows.appendChild(row);
+        });
+        box.appendChild(rows);
+        grid.appendChild(box);
+      });
+      parts.body.appendChild(grid);
+      return parts.node;
+    },
+
     'contact-form': function (s) {
       var parts = shell(s);
       var f = s.fields || {};
@@ -450,6 +503,20 @@
       contacts.appendChild(socialBox);
     }
     top.appendChild(contacts);
+
+    if (labels.legal && list(labels.legal.items).length) {
+      var legal = el('div', 'footer-legal');
+      legal.appendChild(withText(el('h2', 'footer-heading'), labels.legal.title));
+      var legalList = el('dl', 'footer-legal-list');
+      list(labels.legal.items).forEach(function (item) {
+        var row = el('div');
+        row.appendChild(withText(el('dt'), item.label));
+        row.appendChild(withText(el('dd'), item.value));
+        legalList.appendChild(row);
+      });
+      legal.appendChild(legalList);
+      top.appendChild(legal);
+    }
 
     var bottom = el('div', 'container footer-bottom');
     var copyright = el('p');

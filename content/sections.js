@@ -16,5 +16,6 @@ var siteSectionFiles = [
   'prices',
   'additional-services',
   'comparison',
-  'contact-form'
+  'contact-form',
+  'legal-details'
 ];

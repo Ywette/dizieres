@@ -40,9 +40,9 @@ var sitePrivacy = {
       },
       paragraphs: [
         {
-          lv: "Personas datu pārzinis ir IP17, SIA — Sociālās aprūpes centrs „Dižieres” (reģ. Nr. 91443058158), adrese: „Dižieres”, Stikli, Puzes pag., Ventspils nov., LV-3613. Saziņai par datu apstrādi: info@dizieres.lv, tālr. +371 20684222.",
-          en: "The data controller is IP17, SIA — Dižieres Social Care Centre (reg. No. 91443058158), address: “Dižieres”, Stikli, Puze Parish, Ventspils Municipality, LV-3613. For questions about data processing: info@dizieres.lv, phone +371 20684222.",
-          ru: "Контролёр персональных данных — IP17, SIA — Центр социального ухода «Дижиерес» (рег. № 91443058158), адрес: «Dižieres», Stikli, Puzes pag., Ventspils nov., LV-3613. По вопросам обработки данных: info@dizieres.lv, тел. +371 20684222."
+          lv: "Personas datu pārzinis ir SIA „IP17” (reģ. Nr. 40203713792), juridiskā adrese: Bākas iela 1, Rīga, LV-1030. Pakalpojumu sniedz tās struktūrvienība Sociālās aprūpes centrs „Dižieres” (VID reģ. Nr. 91443058158), „Dižieres”, Stikli, Puzes pag., Ventspils nov., LV-3613. Saziņai par datu apstrādi: info@dizieres.lv, tālr. +371 20684222.",
+          en: "The data controller is SIA “IP17” (reg. No. 40203713792), legal address: Bākas iela 1, Riga, LV-1030. The service is provided by its structural unit Dižieres Social Care Centre (State Revenue Service reg. No. 91443058158), “Dižieres”, Stikli, Puze Parish, Ventspils Municipality, LV-3613. For questions about data processing: info@dizieres.lv, phone +371 20684222.",
+          ru: "Контролёр персональных данных — SIA «IP17» (рег. № 40203713792), юридический адрес: Bākas iela 1, Рига, LV-1030. Услуги оказывает её структурное подразделение Центр социального ухода «Дижиерес» (рег. № СГД 91443058158), «Dižieres», Stikli, Puzes pag., Ventspils nov., LV-3613. По вопросам обработки данных: info@dizieres.lv, тел. +371 20684222."
         }
       ]
     },

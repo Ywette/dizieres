@@ -82,6 +82,27 @@ var siteInfo = {
       en: "Social media",
       ru: "Социальные сети"
     },
+    // Company details block in the footer (title + label/value rows).
+    // The same details are also in content/sections/legal-details.js — update both.
+    legal: {
+      title: { lv: "Juridiskie rekvizīti", en: "Company details", ru: "Юридические реквизиты" },
+      items: [
+        { label: { lv: "Juridiskā persona", en: "Legal entity", ru: "Юридическое лицо" },
+          value: { lv: "SIA „IP17”", en: "SIA “IP17”", ru: "SIA «IP17»" } },
+        { label: { lv: "Juridiskā adrese", en: "Legal address", ru: "Юридический адрес" },
+          value: { lv: "Bākas iela 1, Rīga, LV-1030, Latvija.", en: "Bākas iela 1, Riga, LV-1030, Latvia.", ru: "Bākas iela 1, Рига, LV-1030, Латвия." } },
+        { label: { lv: "Uzņēmuma reģistrācijas numurs", en: "Company registration number", ru: "Регистрационный номер предприятия" },
+          value: "40203713792" },
+        { label: { lv: "VID struktūrvienības reģistrācijas numurs", en: "Structural unit registration number (State Revenue Service)", ru: "Регистрационный номер структурного подразделения (СГД)" },
+          value: "91443058158" },
+        { label: { lv: "Labklājības ministrijas Sociālo pakalpojumu sniedzēju reģistrācijas numurs", en: "Register of Social Service Providers (Ministry of Welfare), registration number", ru: "Номер в Регистре поставщиков социальных услуг (Министерство благосостояния)" },
+          value: "2051" },
+        { label: { lv: "Reģistrācijas datums", en: "Registration date", ru: "Дата регистрации" },
+          value: "19.05.2026." },
+        { label: { lv: "Pārreģistrācijas termiņš", en: "Re-registration due", ru: "Срок перерегистрации" },
+          value: "19.05.2031." }
+      ]
+    },
     copyrightYear: "2026",
     developedBy: {
       lv: "Mājaslapu izstrādājs - Digital Flow",
