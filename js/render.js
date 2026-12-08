@@ -388,7 +388,30 @@
       var grid = el('div', 'form-grid');
       var pair = el('div', 'form-pair');
       pair.appendChild(field('contact-name', f.name, el('input', null, { id: 'contact-name', name: 'name', autocomplete: 'given-name', maxlength: '120' })));
-      pair.appendChild(field('contact-phone', f.phone, el('input', null, { id: 'contact-phone', name: 'phone', type: 'tel', autocomplete: 'tel', required: true, maxlength: '40' })));
+      var phoneFields = el('div', 'form-phone-fields');
+      var countryCode = el('select', null, {
+        id: 'contact-country-code', name: 'country-code', autocomplete: 'tel-country-code', required: true
+      });
+      var regions = {};
+      ['lv', 'en', 'ru'].forEach(function (language) {
+        regions[language] = Intl.DisplayNames && new Intl.DisplayNames(language, { type: 'region' });
+      });
+      Object.keys(s.countryCallingCodes).forEach(function (region) {
+        var code = '+' + s.countryCallingCodes[region];
+        var labels = {};
+        Object.keys(regions).forEach(function (language) {
+          var name = regions[language] ? regions[language].of(region) : region;
+          labels[language] = name + ' (' + code + ')';
+        });
+        countryCode.appendChild(withText(el('option', null, {
+          value: region, 'data-dial-code': code, selected: region === 'LV'
+        }), labels));
+      });
+      phoneFields.appendChild(field('contact-country-code', f.countryCode, countryCode));
+      phoneFields.appendChild(field('contact-phone', f.phone, el('input', null, {
+        id: 'contact-phone', name: 'phone', type: 'tel', autocomplete: 'tel-national', required: true, maxlength: '40'
+      })));
+      pair.appendChild(phoneFields);
       grid.appendChild(pair);
       grid.appendChild(field('contact-email', f.email, el('input', null, { id: 'contact-email', name: 'email', type: 'email', autocomplete: 'email', required: true, maxlength: '254' })));
 
@@ -482,9 +505,10 @@
     if (phones) {
       list(info.phones).forEach(function (phone) {
         var href = telLink(phone);
+        var number = shortPhone(phone);
         var link = el('a', null, { href: href, 'aria-label': phone });
         link.innerHTML = filledIcon('phone');
-        link.appendChild(document.createTextNode(shortPhone(phone)));
+        link.appendChild(document.createTextNode(number));
         var row = el('span', 'header-phone-row');
         if (href === 'tel:+37120684222') {
           row.classList.add('header-phone-row-whatsapp');
@@ -493,6 +517,7 @@
             'aria-label': 'WhatsApp +371 20684222'
           });
           whatsapp.innerHTML = filledIcon('whatsapp');
+          whatsapp.appendChild(document.createTextNode(number));
           row.appendChild(whatsapp);
         }
         row.appendChild(link);

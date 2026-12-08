@@ -71,6 +71,7 @@ if (languagePicker && typeof siteTranslations !== 'undefined') {
   var languageButton = languagePicker.querySelector('.language-face');
   var languageMenu = languagePicker.querySelector('.language-menu');
   var languageFlag = languageButton.querySelector('.language-flag');
+  var countryCodeSelect = document.querySelector('#contact-country-code');
   var translatedContent = [];
   [null, 'aria-label', 'alt', 'content', 'placeholder'].forEach(function (attribute) {
     var marker = attribute ? 'data-i18n-' + attribute : 'data-i18n';
@@ -98,6 +99,13 @@ if (languagePicker && typeof siteTranslations !== 'undefined') {
       if (item.attribute) item.element.setAttribute(item.attribute, value);
       else item.element.textContent = value;
     });
+    if (countryCodeSelect) {
+      var selectedRegion = countryCodeSelect.value;
+      Array.from(countryCodeSelect.options).sort(function (first, second) {
+        return first.textContent.localeCompare(second.textContent, siteLanguage);
+      }).forEach(function (option) { countryCodeSelect.appendChild(option); });
+      countryCodeSelect.value = selectedRegion;
+    }
     updateMenuLabel();
     updateCompactHeader();
     document.querySelectorAll('.field-error[data-error]').forEach(function (error) {
@@ -151,7 +159,7 @@ if (contactForm) {
   var careTopic = document.querySelector('#contact-care');
   var residentFields = document.querySelector('#resident-fields');
   function updateResidentFields() {
-    var hideFields = !careTopic.value || careTopic.value === 'general';
+    var hideFields = ['', 'general', 'prices-availability'].includes(careTopic.value);
     residentFields.disabled = hideFields;
     residentFields.hidden = hideFields;
   }
@@ -173,6 +181,7 @@ if (contactForm) {
   var namePattern = /^[\p{L}][\p{L}\s'’.-]*$/u;
   var fieldRules = {
     'contact-name': { pattern: namePattern, error: 'errorName' },
+    'contact-country-code': { required: true },
     'contact-phone': { required: true, pattern: /^\+?(?=(?:[\s()-]*\d){7})[\d\s()-]{7,20}$/, error: 'errorPhone' },
     'contact-email': { required: true, pattern: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, error: 'errorEmail' },
     'contact-resident': { pattern: namePattern, error: 'errorName' },
@@ -242,10 +251,14 @@ if (contactForm) {
     var lines = [];
     var messageText = '';
     var messageLabel = '';
+    var countryCode = contactForm.querySelector('#contact-country-code');
     contactForm.querySelectorAll('label').forEach(function (label) {
       var field = label.control;
-      if (!field || field.type === 'checkbox' || field.matches(':disabled') || !field.value.trim()) return;
+      if (!field || field === countryCode || field.type === 'checkbox' || field.matches(':disabled') || !field.value.trim()) return;
       var value = field.tagName === 'SELECT' ? latvianText(field.selectedOptions[0]) : field.value.trim();
+      if (field.id === 'contact-phone' && !value.startsWith('+')) {
+        value = countryCode.selectedOptions[0].dataset.dialCode + ' ' + value;
+      }
       if (field.id === 'contact-message') {
         messageLabel = latvianText(label);
         messageText = value;
