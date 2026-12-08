@@ -93,6 +93,18 @@
   function list(value) { return Array.isArray(value) ? value : (value == null ? [] : [value]); }
   function telLink(phone) { return 'tel:' + String(phone).replace(/[^\d+]/g, ''); }
   function shortPhone(phone) { return String(phone).replace(/^\+371\s*/, ''); }
+  var whatsappPhone = 'tel:+37120684222';
+
+  function phoneContactLink(phone, useWhatsApp, className) {
+    var dial = telLink(phone);
+    var link = el('a', className, {
+      href: useWhatsApp ? 'https://wa.me/' + dial.slice(5) : dial,
+      'aria-label': useWhatsApp ? 'WhatsApp ' + phone : phone
+    });
+    link.innerHTML = filledIcon(useWhatsApp ? 'whatsapp' : 'phone');
+    link.appendChild(document.createTextNode(shortPhone(phone)));
+    return link;
+  }
 
   function button(data, extraClass) {
     var className = 'btn' + (data.style === 'secondary' ? ' btn-secondary' : '') + (extraClass ? ' ' + extraClass : '');
@@ -504,23 +516,12 @@
     var phones = document.querySelector('.header-phones');
     if (phones) {
       list(info.phones).forEach(function (phone) {
-        var href = telLink(phone);
-        var number = shortPhone(phone);
-        var link = el('a', null, { href: href, 'aria-label': phone });
-        link.innerHTML = filledIcon('phone');
-        link.appendChild(document.createTextNode(number));
         var row = el('span', 'header-phone-row');
-        if (href === 'tel:+37120684222') {
+        if (telLink(phone) === whatsappPhone) {
           row.classList.add('header-phone-row-whatsapp');
-          var whatsapp = el('a', 'header-whatsapp', {
-            href: 'https://wa.me/' + href.slice(5),
-            'aria-label': 'WhatsApp +371 20684222'
-          });
-          whatsapp.innerHTML = filledIcon('whatsapp');
-          whatsapp.appendChild(document.createTextNode(number));
-          row.appendChild(whatsapp);
+          row.appendChild(phoneContactLink(phone, true, 'header-whatsapp'));
         }
-        row.appendChild(link);
+        row.appendChild(phoneContactLink(phone, false));
         phones.appendChild(row);
       });
     }
@@ -571,7 +572,7 @@
     var phoneBox = el('div');
     phoneBox.appendChild(withText(el('h2', 'footer-heading'), labels.phoneTitle));
     list(info.phones).forEach(function (phone) {
-      phoneBox.appendChild(withText(el('a', null, { href: telLink(phone) }), shortPhone(phone)));
+      phoneBox.appendChild(phoneContactLink(phone, telLink(phone) === whatsappPhone, 'footer-phone'));
     });
     contacts.appendChild(phoneBox);
 

@@ -359,6 +359,9 @@ footer {background:#3e3c31;color:#f9efc6;padding-top:clamp(28px,3.5vw,40px)}
 .footer-contacts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:20px clamp(24px,4vw,56px);font-style:normal}
 .footer-heading {margin:0 0 8px;font:700 12px/1.2 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#75ca4f}
 .footer-contacts a {display:block;width:fit-content;margin-bottom:4px}
+.footer-contacts .footer-phone {display:grid;grid-template-columns:20px auto;align-items:center;gap:6px;white-space:nowrap}
+.footer-phone svg {width:14px;height:14px;justify-self:center;color:#75ca4f}
+.footer-phone[href^="https://wa.me/"] svg {width:20px;height:20px}
 footer a {color:#f9efc6;text-decoration:none}
 footer a:hover {text-decoration:underline;text-underline-offset:3px}
 footer a:focus-visible {outline:2px solid #75ca4f;outline-offset:3px;border-radius:4px}
