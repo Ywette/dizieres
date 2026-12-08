@@ -50,14 +50,14 @@ addSection({
   fields: {
     name: {
       label: {
-        lv: "Vārds un uzvārds",
-        en: "Full name",
-        ru: "Имя и фамилия"
+        lv: "Vārds",
+        en: "First name",
+        ru: "Имя"
       },
       placeholder: {
-        lv: "Vārds, uzvārds",
-        en: "First and last name",
-        ru: "Имя, фамилия"
+        lv: "Vārds",
+        en: "First name",
+        ru: "Имя"
       }
     },
     phone: {
@@ -65,8 +65,7 @@ addSection({
         lv: "Tālruņa numurs",
         en: "Phone number",
         ru: "Номер телефона"
-      },
-      placeholder: "+371 …"
+      }
     },
     email: {
       label: {

@@ -172,8 +172,8 @@ if (contactForm) {
   // ---- Validation: error text appears above the field, on the right ----
   var namePattern = /^[\p{L}][\p{L}\s'’.-]*$/u;
   var fieldRules = {
-    'contact-name': { required: true, pattern: namePattern, error: 'errorName' },
-    'contact-phone': { pattern: /^\+?[\d\s()-]{7,20}$/, error: 'errorPhone' },
+    'contact-name': { pattern: namePattern, error: 'errorName' },
+    'contact-phone': { required: true, pattern: /^\+?(?=(?:[\s()-]*\d){7})[\d\s()-]{7,20}$/, error: 'errorPhone' },
     'contact-email': { required: true, pattern: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, error: 'errorEmail' },
     'contact-resident': { pattern: namePattern, error: 'errorName' },
     'contact-age': { pattern: /^\d{1,3}$/, max: 120, error: 'errorAge' },
@@ -315,7 +315,7 @@ if (menuToggle) {
 }
 
 var navLinks = Array.prototype.slice.call(document.querySelectorAll('nav a[href^="#"]'));
-navLinks.forEach(function (link) {
+document.querySelectorAll('nav a[href^="#"], .reservation-header').forEach(function (link) {
   link.addEventListener('click', function () { setMenu(false); });
 });
 navLinks = navLinks.filter(function (link) { return !link.hasAttribute('data-reservation'); });

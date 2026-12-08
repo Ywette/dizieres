@@ -38,6 +38,7 @@
     'chevron-right': '<path d="M9.5 5.5L16 12l-6.5 6.5"/>'
   };
   var FILLED_ICONS = {
+    whatsapp: '<path fill="currentColor" d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.2-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/><path fill="currentColor" d="M8.8 7.4h.6c.2 0 .3.1.4.4l.9 2c.1.2 0 .4-.1.6l-.6.7c-.1.2-.1.3 0 .5a6.3 6.3 0 0 0 3 2.6c.2.1.4.1.5-.1l.8-1c.1-.2.3-.2.5-.1l2 .9c.3.1.4.2.4.4 0 1.1-.9 2-2 2-1.2 0-2.9-.6-4.7-2.1C8.7 12.7 7.6 11 7.6 9.5c0-1 .5-2.1 1.2-2.1z"/>',
     phone: '<path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/>',
     facebook: '<path fill="currentColor" d="M14.2 8.5V6.7c0-.8.5-1.2 1.3-1.2H17V3h-2.3C12.2 3 11 4.5 11 6.8v1.7H9v2.8h2V21h3.4v-9.7h2.4l.4-2.8h-2.8z"/>',
     tiktok: '<path fill="currentColor" d="M14.6 3c.4 2.6 1.9 4.4 4.4 4.7v2.6a7.2 7.2 0 0 1-4.2-1.4v6.5a5.8 5.8 0 1 1-5.8-5.8c.3 0 .5 0 .8.1v2.7a3.1 3.1 0 1 0 2.2 3V3h2.6z"/>',
@@ -386,8 +387,8 @@
       }
       var grid = el('div', 'form-grid');
       var pair = el('div', 'form-pair');
-      pair.appendChild(field('contact-name', f.name, el('input', null, { id: 'contact-name', name: 'name', autocomplete: 'name', required: true, maxlength: '120' })));
-      pair.appendChild(field('contact-phone', f.phone, el('input', null, { id: 'contact-phone', name: 'phone', type: 'tel', autocomplete: 'tel', maxlength: '40' })));
+      pair.appendChild(field('contact-name', f.name, el('input', null, { id: 'contact-name', name: 'name', autocomplete: 'given-name', maxlength: '120' })));
+      pair.appendChild(field('contact-phone', f.phone, el('input', null, { id: 'contact-phone', name: 'phone', type: 'tel', autocomplete: 'tel', required: true, maxlength: '40' })));
       grid.appendChild(pair);
       grid.appendChild(field('contact-email', f.email, el('input', null, { id: 'contact-email', name: 'email', type: 'email', autocomplete: 'email', required: true, maxlength: '254' })));
 
@@ -480,10 +481,22 @@
     var phones = document.querySelector('.header-phones');
     if (phones) {
       list(info.phones).forEach(function (phone) {
-        var link = el('a', null, { href: telLink(phone), 'aria-label': phone });
+        var href = telLink(phone);
+        var link = el('a', null, { href: href, 'aria-label': phone });
         link.innerHTML = filledIcon('phone');
         link.appendChild(document.createTextNode(shortPhone(phone)));
-        phones.appendChild(link);
+        var row = el('span', 'header-phone-row');
+        if (href === 'tel:+37120684222') {
+          row.classList.add('header-phone-row-whatsapp');
+          var whatsapp = el('a', 'header-whatsapp', {
+            href: 'https://wa.me/' + href.slice(5),
+            'aria-label': 'WhatsApp +371 20684222'
+          });
+          whatsapp.innerHTML = filledIcon('whatsapp');
+          row.appendChild(whatsapp);
+        }
+        row.appendChild(link);
+        phones.appendChild(row);
       });
     }
     var nav = document.querySelector('#galvena-izvelne');
@@ -492,7 +505,11 @@
         if (section.menu && section.id) nav.appendChild(withText(el('a', null, { href: '#' + section.id }), section.menu));
       });
       if (info.reservationButton) {
-        nav.appendChild(withText(el('a', 'btn reservation-nav', { href: info.reservationButton.link, 'data-reservation': true }), info.reservationButton.text));
+        var reservation = info.reservationButton;
+        var attributes = { href: reservation.link, 'data-reservation': true };
+        nav.appendChild(withText(el('a', 'btn reservation-nav', attributes), reservation.text));
+        var tools = document.querySelector('.header-tools');
+        if (tools) tools.prepend(withText(el('a', 'btn reservation-nav reservation-header', attributes), reservation.text));
       }
     }
   }
@@ -528,7 +545,9 @@
 
     var phoneBox = el('div');
     phoneBox.appendChild(withText(el('h2', 'footer-heading'), labels.phoneTitle));
-    list(info.phones).forEach(function (phone) { phoneBox.appendChild(withText(el('a', null, { href: telLink(phone) }), phone)); });
+    list(info.phones).forEach(function (phone) {
+      phoneBox.appendChild(withText(el('a', null, { href: telLink(phone) }), shortPhone(phone)));
+    });
     contacts.appendChild(phoneBox);
 
     var emailBox = el('div');
